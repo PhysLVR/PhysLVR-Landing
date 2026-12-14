@@ -1,9 +1,9 @@
-import { defineConfig } from "vite";
+import { defineConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig(async ({ command }) => {
-  const plugins = [react()];
+  const plugins: PluginOption[] = [react()];
   if (command === "serve") {
     const { localCmsPlugin } = await import("./vite-plugin-local-cms");
     plugins.push(localCmsPlugin());
