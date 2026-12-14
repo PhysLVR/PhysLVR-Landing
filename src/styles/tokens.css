@@ -1,0 +1,45 @@
+/* ─── Design tokens: dark minimal, icy accent, strata motif ─── */
+
+:root {
+  /* surfaces */
+  --bg: #0b0c0e;
+  --bg-deep: #08090b;
+  --surface-1: #101216;
+  --surface-2: #15181d;
+  --surface-3: #1b1f26;
+  /* lines */
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  /* text */
+  --text-1: #e9ecef;
+  --text-2: #a6adb8;
+  --text-3: #67707d;
+  /* accent: icy teal */
+  --accent: #5eead4;
+  --accent-ink: #05231d;
+  --accent-soft: rgba(94, 234, 212, 0.1);
+  --accent-line: rgba(94, 234, 212, 0.38);
+  /* paper (frames) */
+  --paper: #e9e4d8;
+  --paper-2: #efeade;
+  /* geometry */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --maxw: 1080px;
+  /* elevation */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.35);
+  --shadow-frame: 0 16px 38px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
+  /* type */
+  --font-fa: "Vazirmatn", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-en: "Space Grotesk", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-lang="fa"] {
+  --font-body: var(--font-fa);
+}
+html[data-lang="en"] {
+  --font-body: var(--font-en);
+}

@@ -1,0 +1,111 @@
+/* ─── Page-specific layout ─── */
+
+.page-head {
+  padding-top: clamp(48px, 8vw, 84px);
+}
+.page-head .h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -0.015em;
+}
+
+/* blog list */
+.blist {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+.bitem {
+  display: block;
+  padding: 22px 24px;
+}
+.bitem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 12.3px;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+.bitem-title {
+  font-size: 18.5px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+.bitem:hover .bitem-title {
+  color: var(--accent);
+}
+.bitem-ex {
+  color: var(--text-2);
+  font-size: 13.8px;
+  margin-top: 7px;
+  line-height: 1.9;
+}
+.lang-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* post page */
+.post-head {
+  max-width: 690px;
+}
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+/* about grid */
+.about-note {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* contact strip (home) */
+.contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 30px 32px;
+}
+
+/* studio */
+.studio-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .studio-cols {
+    grid-template-columns: 1fr;
+  }
+}
+.studio-note {
+  font-size: 12.3px;
+  color: var(--text-3);
+  line-height: 1.8;
+}
+.studio-ok {
+  color: var(--accent);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* sketchbook layout */
+.sketch-lead {
+  max-width: 60ch;
+}

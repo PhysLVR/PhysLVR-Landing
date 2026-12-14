@@ -1,0 +1,24 @@
+{
+  "name": "physlvr-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "node scripts/studio-stash.mjs pre && node scripts/run-export.mjs && node scripts/studio-stash.mjs post",
+    "preview:out": "node scripts/serve-out.mjs",
+    "obfuscate": "node scripts/obfuscate.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "javascript-obfuscator": "^5.9.0",
+    "next": "^16.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.9.0"
+  }
+}
