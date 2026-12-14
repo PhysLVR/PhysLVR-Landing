@@ -34,9 +34,10 @@
       "category": "code",
       "origin": "vibe",
       "visibility": "public",
-      "repoUrl": "https://github.com/PhysLVR/Promptam",
-      "version": "1.6.0",
       "status": "stable",
+      "version": "1.6.0",
+      "repoUrl": "https://github.com/PhysLVR/Promptam",
+      "demoUrl": "https://physlvr.github.io/Promptam/",
       "tags": [
         "PWA",
         "Vanilla JS",
@@ -45,12 +46,12 @@
         "offline-first"
       ],
       "desc": {
-        "en": "A lightweight, offline-first PWA for organizing and running prompts quickly.",
-        "fa": "یک PWA سبک و آفلاین برای مرتب‌کردن و اجرای سریع پرامپت‌ها."
+        "fa": "یک PWA سبک و آفلاین برای مرتب‌کردن و اجرای سریع پرامپت‌ها.",
+        "en": "A lightweight, offline-first PWA for organizing and running prompts quickly."
       },
       "detail": {
-        "en": "Quick search with /, color-coded categories and tags, pinned prompts, {{variables}} with fill-in forms, one-click copy and direct launch to ChatGPT, Claude, Perplexity, Grok, Gemini and DeepSeek, plus JSON backup.",
-        "fa": "جست‌وجوی سریع با کلید /، دسته‌بندی رنگی، سنجاق پرامپت‌های پرکاربرد، متغیرهای {{…}} با فرم پرکردن، کپی و ارسال مستقیم به ChatGPT، Claude، Perplexity، Grok، Gemini و DeepSeek و پشتیبان‌گیری JSON."
+        "fa": "جست‌وجوی سریع با کلید /، دسته‌بندی رنگی، سنجاق پرامپت‌های پرکاربرد، متغیرهای {{…}} با فرم پرکردن، کپی و ارسال مستقیم به ChatGPT، Claude، Perplexity، Grok، Gemini و DeepSeek و پشتیبان‌گیری JSON.",
+        "en": "Quick search with /, color-coded categories and tags, pinned prompts, {{variables}} with fill-in forms, one-click copy and direct launch to ChatGPT, Claude, Perplexity, Grok, Gemini and DeepSeek, plus JSON backup."
       }
     }
   ],
