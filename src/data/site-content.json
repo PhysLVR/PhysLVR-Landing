@@ -9,7 +9,7 @@
     "bale": "PhysLVR",
     "rubika": "PhysLVR",
     "soroush": "PhysLVR",
-    "email": ""
+    "email": "PhysLVR@gmail.com"
   },
   "notifications": [
     {
@@ -42,14 +42,23 @@
       "eyebrow": "PHYSICS · CODE · DESIGN · PHOTOGRAPHY",
       "line1": "Physics, code & design",
       "fieldsLabel": "WORKING ACROSS",
-      "fields": ["Physics & Teaching", "Web Tools", "Interface Design", "Photo & Sketch"],
+      "fields": [
+        "Physics & Teaching",
+        "Web Tools",
+        "Interface Design",
+        "Photo & Sketch"
+      ],
       "headline": "Hadi Abdollahi",
       "handleLabel": "@PhysLVR",
       "tagline": "Physics student and teacher; building quiet web tools, designing interfaces, sketching, and taking photos.",
       "sub": "A single, calm index for my projects, visual works, and occasional notes.",
       "ctaWork": "View projects",
       "ctaAbout": "About me",
-      "facts": ["Physics major", "Vibe-coded tools", "FA / EN"]
+      "facts": [
+        "Physics major",
+        "Vibe-coded tools",
+        "FA / EN"
+      ]
     },
     "focus": {
       "eyebrow": "PRACTICE",
@@ -102,7 +111,12 @@
       "eyebrow": "PORTFOLIO & INDEX",
       "title": "Projects & Works",
       "lead": "Hover any row for a quick summary, or click to open full details, links, and screenshots.",
-      "cats": { "all": "All", "code": "Code", "design": "Design", "content": "Content" },
+      "cats": {
+        "all": "All",
+        "code": "Code",
+        "design": "Design",
+        "content": "Content"
+      },
       "vibe": "Vibe-coded",
       "hand": "Hand-coded",
       "pub": "Public",
@@ -130,12 +144,6 @@
       "tlTitle": "Recent milestones",
       "timeline": [
         {
-          "when": "NOW",
-          "what": "PhysLVR Site v2",
-          "note": "Rebuilt in Vite + React with neutral dark/light themes, project screenshots, notifications, and local in-page editing.",
-          "now": true
-        },
-        {
           "when": "V1.6.0",
           "what": "Promptam",
           "note": "Offline-first prompt manager PWA with fill-in variables, color tags, and quick launch to AI chats."
@@ -157,27 +165,60 @@
         {
           "group": "Development",
           "items": [
-            ["JavaScript / TypeScript", 82],
-            ["React / Svelte / Vite", 78],
-            ["PWA & Offline-first", 84],
-            ["Testing (Vitest, Playwright)", 72]
+            [
+              "JavaScript / TypeScript",
+              82
+            ],
+            [
+              "React / Svelte / Vite",
+              78
+            ],
+            [
+              "PWA & Offline-first",
+              84
+            ],
+            [
+              "Testing (Vitest, Playwright)",
+              72
+            ]
           ]
         },
         {
           "group": "Design & Visuals",
           "items": [
-            ["UI & Minimal Layout", 80],
-            ["Photography", 70],
-            ["Pencil & Ink Sketching", 68],
-            ["FA / EN Typography", 76]
+            [
+              "UI & Minimal Layout",
+              80
+            ],
+            [
+              "Photography",
+              70
+            ],
+            [
+              "Pencil & Ink Sketching",
+              68
+            ],
+            [
+              "FA / EN Typography",
+              76
+            ]
           ]
         },
         {
           "group": "Physics & Writing",
           "items": [
-            ["Physics Teaching", 85],
-            ["Prompt Engineering", 88],
-            ["Technical Notes (FA/EN)", 80]
+            [
+              "Physics Teaching",
+              85
+            ],
+            [
+              "Prompt Engineering",
+              88
+            ],
+            [
+              "Technical Notes (FA/EN)",
+              80
+            ]
           ]
         }
       ],
@@ -187,7 +228,12 @@
       "eyebrow": "BLOG",
       "title": "Notes & Reflections",
       "lead": "Articles on physics and tools, plus personal reflections—with inline images when words aren't enough.",
-      "kinds": { "all": "All", "article": "Articles & Notes", "note": "Reflections", "poem": "Poetry" },
+      "kinds": {
+        "all": "All",
+        "article": "Articles & Notes",
+        "note": "Reflections",
+        "poem": "Poetry"
+      },
       "emptyTitle": "No posts yet",
       "emptyBody": "Nothing published yet. In dev mode you can write articles or reflections directly from here.",
       "read": "Read",
@@ -226,14 +272,23 @@
       "eyebrow": "فیزیک · کد · طراحی · عکاسی",
       "line1": "فیزیک، کد و طراحی",
       "fieldsLabel": "حوزه‌های کاری",
-      "fields": ["فیزیک و تدریس", "ساخت ابزار وب", "طراحی رابط", "عکاسی و اسکچ"],
+      "fields": [
+        "فیزیک و تدریس",
+        "ساخت ابزار وب",
+        "طراحی رابط",
+        "عکاسی و اسکچ"
+      ],
       "headline": "هادی عبدالهی",
       "handleLabel": "@PhysLVR",
       "tagline": "دانشجو و معلم فیزیکم؛ در کنارش ابزارهای وب می‌سازم، رابط کاربری طراحی می‌کنم و عکاسی و اسکچ انجام می‌دهم.",
       "sub": "اینجا فهرست آرام و یکپارچهٔ پروژه‌ها، نمونه‌کارها و نوشته‌های من است.",
       "ctaWork": "دیدن نمونه‌کارها",
       "ctaAbout": "درباره من",
-      "facts": ["رشتهٔ فیزیک", "وایب‌کدینگ", "دو زبانه FA / EN"]
+      "facts": [
+        "رشتهٔ فیزیک",
+        "وایب‌کدینگ",
+        "دو زبانه FA / EN"
+      ]
     },
     "focus": {
       "eyebrow": "مسیر کاری",
@@ -286,7 +341,12 @@
       "eyebrow": "پورتفولیو و فهرست",
       "title": "پروژه‌ها و نمونه‌کارها",
       "lead": "با حرکت موس روی هر ردیف خلاصه را ببینید و با کلیک روی آن، صفحهٔ کامل پروژه و اسکرین‌شات‌ها را باز کنید.",
-      "cats": { "all": "همه", "code": "کد", "design": "طراحی", "content": "محتوا" },
+      "cats": {
+        "all": "همه",
+        "code": "کد",
+        "design": "طراحی",
+        "content": "محتوا"
+      },
       "vibe": "وایب‌کد",
       "hand": "کد دستی",
       "pub": "عمومی",
@@ -341,27 +401,60 @@
         {
           "group": "توسعه وب",
           "items": [
-            ["JavaScript / TypeScript", 82],
-            ["React / Svelte / Vite", 78],
-            ["PWA و آفلاین", 84],
-            ["تست (Vitest, Playwright)", 72]
+            [
+              "JavaScript / TypeScript",
+              82
+            ],
+            [
+              "React / Svelte / Vite",
+              78
+            ],
+            [
+              "PWA و آفلاین",
+              84
+            ],
+            [
+              "تست (Vitest, Playwright)",
+              72
+            ]
           ]
         },
         {
           "group": "طراحی و تصویر",
           "items": [
-            ["طراحی رابط ساده", 80],
-            ["عکاسی", 70],
-            ["طراحی با مداد و خودکار", 68],
-            ["تایپوگرافی فارسی و انگلیسی", 76]
+            [
+              "طراحی رابط ساده",
+              80
+            ],
+            [
+              "عکاسی",
+              70
+            ],
+            [
+              "طراحی با مداد و خودکار",
+              68
+            ],
+            [
+              "تایپوگرافی فارسی و انگلیسی",
+              76
+            ]
           ]
         },
         {
           "group": "فیزیک و محتوا",
           "items": [
-            ["تدریس فیزیک", 85],
-            ["پرامپت‌نویسی", 88],
-            ["نگارش فنی (FA/EN)", 80]
+            [
+              "تدریس فیزیک",
+              85
+            ],
+            [
+              "پرامپت‌نویسی",
+              88
+            ],
+            [
+              "نگارش فنی (FA/EN)",
+              80
+            ]
           ]
         }
       ],
@@ -371,7 +464,12 @@
       "eyebrow": "بلاگ",
       "title": "نوشته‌ها و دل‌نوشته‌ها",
       "lead": "یادداشت‌هایی دربارهٔ فیزیک و ابزارها، در کنار دل‌نوشته‌های شخصی — با امکان قرار دادن تصویر داخل متن.",
-      "kinds": { "all": "همه", "article": "مقاله و یادداشت", "note": "دل‌نوشته", "poem": "شعر" },
+      "kinds": {
+        "all": "همه",
+        "article": "مقاله و یادداشت",
+        "note": "دل‌نوشته",
+        "poem": "شعر"
+      },
       "emptyTitle": "هنوز پستی منتشر نشده",
       "emptyBody": "در حالت توسعه (dev) می‌توانید مستقیم از همین‌جا مقاله یا دل‌نوشته اضافه کنید.",
       "read": "خواندن",
