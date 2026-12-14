@@ -2,6 +2,7 @@ import type { Plugin, ViteDevServer } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { processGalleryImage } from "./scripts/art-processor.mjs";
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -26,10 +27,11 @@ function safeSlug(s: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-function safeFileName(name: string) {
-  const ext = path.extname(name).toLowerCase() || ".png";
+function safeFileName(name: string, forcedExt?: string) {
+  const origExt = path.extname(name).toLowerCase() || ".png";
+  const ext = forcedExt || origExt;
   const base = path
-    .basename(name, ext)
+    .basename(name, path.extname(name))
     .toLowerCase()
     .replace(/[^a-z0-9-_]+/g, "-")
     .replace(/^-+|-+$/g, "")
@@ -231,9 +233,31 @@ export function localCmsPlugin(): Plugin {
               : [];
 
             let finalSrc = src || "";
+            let stats: { originalBytes: number; finalBytes: number; qualityUsed: number } | undefined;
+
             if (dataUrl) {
-              const fileName = saveDataUrl(dataUrl, artDir, name || "work.jpg");
-              finalSrc = `/art/${fileName}`;
+              const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+              if (!m) throw new Error("Invalid data URL");
+              const mime = m[1];
+              const rawBuf = Buffer.from(m[2], "base64");
+
+              if (mime === "image/svg+xml") {
+                const fileName = saveDataUrl(dataUrl, artDir, name || "work.svg");
+                finalSrc = `/art/${fileName}`;
+              } else {
+                const processed = await processGalleryImage(rawBuf, {
+                  rootDir: root,
+                  kind: kind || "sketch",
+                });
+                const fileName = safeFileName(name || "work.webp", processed.ext);
+                fs.writeFileSync(path.join(artDir, fileName), processed.buffer);
+                finalSrc = `/art/${fileName}`;
+                stats = {
+                  originalBytes: processed.originalBytes,
+                  finalBytes: processed.finalBytes,
+                  qualityUsed: processed.qualityUsed,
+                };
+              }
             }
             if (!finalSrc) return json(res, 400, { ok: false, error: "Image source required" });
 
@@ -241,7 +265,7 @@ export function localCmsPlugin(): Plugin {
             const entry = {
               id: entryId,
               src: finalSrc,
-              ratio: ratio || "a4",
+              ratio: ratio || "auto",
               kind: kind || "sketch",
               title: (title || "").trim(),
               medium: (medium || "").trim(),
@@ -250,12 +274,17 @@ export function localCmsPlugin(): Plugin {
 
             const idx = list.findIndex((item) => item.id === entryId);
             if (idx >= 0) {
+              const prevSrc = list[idx]?.src;
+              if (typeof prevSrc === "string" && prevSrc !== finalSrc && prevSrc.startsWith("/art/")) {
+                const oldPath = path.join(root, "public", prevSrc);
+                if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+              }
               list[idx] = entry;
             } else {
               list.unshift(entry);
             }
             fs.writeFileSync(artJsonPath, JSON.stringify(list, null, 2) + "\n", "utf8");
-            return json(res, 200, { ok: true, items: list });
+            return json(res, 200, { ok: true, items: list, stats });
           }
 
           if (url === "/__cms/art/delete") {

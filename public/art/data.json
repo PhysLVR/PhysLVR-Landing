@@ -1,7 +1,7 @@
 [
   {
     "id": "sample-stairs-sketch",
-    "src": "/art/sample-stairs-sketch.jpg",
+    "src": "/art/sample-stairs-sketch.webp",
     "ratio": "auto",
     "kind": "sketch",
     "title": "پلکان و سایه",
@@ -10,7 +10,7 @@
   },
   {
     "id": "sample-wall-light",
-    "src": "/art/sample-wall-light.jpg",
+    "src": "/art/sample-wall-light.webp",
     "ratio": "auto",
     "kind": "photo",
     "title": "نورِ عصر روی دیوار",
@@ -19,7 +19,7 @@
   },
   {
     "id": "sample-prism-desk",
-    "src": "/art/sample-prism-desk.jpg",
+    "src": "/art/sample-prism-desk.webp",
     "ratio": "auto",
     "kind": "photo",
     "title": "منشور روی میز",
@@ -28,7 +28,7 @@
   },
   {
     "id": "sample-misty-horizon",
-    "src": "/art/sample-misty-horizon.jpg",
+    "src": "/art/sample-misty-horizon.webp",
     "ratio": "auto",
     "kind": "photo",
     "title": "خطِ مه‌آلود کوهستان",
