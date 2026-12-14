@@ -1,5 +1,6 @@
 import { marked } from "marked";
 import katex from "katex";
+import { withBase } from "@/lib/assets";
 
 marked.setOptions({
   gfm: true,
@@ -60,6 +61,8 @@ export function renderMarkdownWithMath(md: string): string {
   // Restore math blocks (unwrap <p> around block math tokens)
   html = html.replace(/<p>\s*@@MATH_TOKEN_(\d+)@@\s*<\/p>/g, (_, idx) => mathBlocks[Number(idx)] ?? "");
   html = html.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, idx) => mathBlocks[Number(idx)] ?? "");
+
+  html = html.replace(/(<img\b[^>]*\bsrc=["'])(\/(?!\/)[^"']+)(["'])/gi, (_, pre, src, post) => `${pre}${withBase(src)}${post}`);
 
   return html;
 }

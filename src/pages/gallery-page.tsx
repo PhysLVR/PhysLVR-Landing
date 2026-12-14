@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ImagePlus, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { usePageSeo } from "@/lib/seo";
+import { withBase } from "@/lib/assets";
 import { deleteArtItem, saveArtItem } from "@/lib/cms-client";
 import { Reveal, PageShell } from "@/components/motion-primitives";
 import { Portal } from "@/components/portal";
@@ -30,7 +31,7 @@ export function GalleryPage() {
   );
 
   useEffect(() => {
-    fetch("/art/data.json")
+    fetch(withBase("/art/data.json"))
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {
         if (Array.isArray(data)) setItems(data);
@@ -197,7 +198,7 @@ export function GalleryPage() {
                       className={`art-frame ratio-${item.ratio || "auto"}`}
                       onClick={() => setLightbox(item)}
                     >
-                      <img src={item.src} alt={item.title || "Gallery item"} loading="lazy" />
+                      <img src={withBase(item.src)} alt={item.title || "Gallery item"} loading="lazy" />
                     </div>
 
                     {(item.title || item.medium || (import.meta.env.DEV && devToolsActive)) && (
@@ -278,7 +279,7 @@ export function GalleryPage() {
                   <X size={16} />
                 </button>
                 <img
-                  src={lightbox.src}
+                  src={withBase(lightbox.src)}
                   alt={lightbox.title || "Preview"}
                   style={{
                     maxHeight: "82vh",

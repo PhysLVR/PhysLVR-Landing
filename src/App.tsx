@@ -48,7 +48,7 @@ function AppShell() {
   const { motionPref } = useApp();
   return (
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <div className="page-bg" aria-hidden="true" />
         <Header />

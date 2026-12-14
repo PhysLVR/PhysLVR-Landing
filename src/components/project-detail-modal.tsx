@@ -5,6 +5,7 @@ import { useApp } from "@/context/app-context";
 import { useScrollLock } from "@/lib/hooks";
 import { EASE_EXPO } from "@/components/motion-primitives";
 import { Portal } from "@/components/portal";
+import { withBase } from "@/lib/assets";
 import type { Project } from "@/lib/types";
 
 export function ProjectDetailModal({
@@ -92,7 +93,7 @@ export function ProjectDetailModal({
               <div className="project-shots-wrap">
                 <div className="project-shot-stage">
                   <img
-                    src={shots[activeShot] || shots[0]}
+                    src={withBase(shots[activeShot] || shots[0])}
                     alt={`${project.name} screenshot ${activeShot + 1}`}
                     loading="lazy"
                   />
@@ -106,7 +107,7 @@ export function ProjectDetailModal({
                         className={`project-shot-thumb ${idx === activeShot ? "active" : ""}`}
                         onClick={() => setActiveShot(idx)}
                       >
-                        <img src={src} alt={`${project.name} thumbnail ${idx + 1}`} loading="lazy" />
+                        <img src={withBase(src)} alt={`${project.name} thumbnail ${idx + 1}`} loading="lazy" />
                       </button>
                     ))}
                   </div>

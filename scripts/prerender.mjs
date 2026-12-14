@@ -8,7 +8,8 @@ const siteContent = JSON.parse(fs.readFileSync(path.join(root, "src/data/site-co
 const projectsData = JSON.parse(fs.readFileSync(path.join(root, "src/data/projects.json"), "utf8"));
 const baseTemplate = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
 
-const siteUrl = (siteContent.site.siteUrl || "https://physlvr.pages.dev").replace(/\/+$/, "");
+const siteUrl = (process.env.SITE_URL || siteContent.site.siteUrl || "https://physlvr.pages.dev").replace(/\/+$/, "");
+const basePath = (process.env.VITE_BASE || "/").replace(/\/+$/, "");
 const s = siteContent.site;
 
 function esc(str) {
@@ -159,7 +160,7 @@ const staticRoutes = [
     desc: siteContent.fa.blogPage.lead,
     jsonLd: personJsonLd,
     body: `<main><h1>${esc(siteContent.fa.blogPage.title)}</h1><ul>${posts
-      .map((p) => `<li><a href="/blog/${esc(p.slug)}/">${esc(p.title)}</a><p>${esc(p.excerpt)}</p></li>`)
+      .map((p) => `<li><a href="${basePath}/blog/${esc(p.slug)}/">${esc(p.title)}</a><p>${esc(p.excerpt)}</p></li>`)
       .join("")}</ul></main>`,
   },
   {

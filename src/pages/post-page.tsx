@@ -6,6 +6,7 @@ import { useApp } from "@/context/app-context";
 import { getAllPosts } from "@/lib/blog";
 import { deleteBlogPost } from "@/lib/cms-client";
 import { usePageSeo } from "@/lib/seo";
+import { withBase } from "@/lib/assets";
 import { Reveal, PageShell } from "@/components/motion-primitives";
 
 const BlogEditorModal = import.meta.env.DEV
@@ -118,7 +119,7 @@ export function PostPage() {
 
             {post.cover && (
               <img
-                src={post.cover}
+                src={withBase(post.cover)}
                 alt={post.title}
                 style={{
                   width: "100%",
