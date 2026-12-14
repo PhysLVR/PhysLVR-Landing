@@ -144,6 +144,12 @@
       "tlTitle": "Recent milestones",
       "timeline": [
         {
+          "when": "NOW",
+          "what": "Build & Study",
+          "note": "Chasing short goals & using all resourses I can.",
+          "now": false
+        },
+        {
           "when": "V1.6.0",
           "what": "Promptam",
           "note": "Offline-first prompt manager PWA with fill-in variables, color tags, and quick launch to AI chats."
@@ -373,6 +379,12 @@
       "tlEyebrow": "مسیر",
       "tlTitle": "کارهای اخیر",
       "timeline": [
+        {
+          "when": "الان",
+          "what": "تحصیل و ساخت",
+          "note": "اهداف کوتاه‌مدت متعدد و رفع نیاز با مطالعه و ترکیب منابع",
+          "now": false
+        },
         {
           "when": "V1.6.0",
           "what": "Promptam",
