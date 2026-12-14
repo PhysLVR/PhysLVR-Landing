@@ -1,11 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, GitBranch, Lock, Sparkles, Terminal, X } from "lucide-react";
+import { ExternalLink, GitBranch, Lock, Maximize2, Sparkles, Terminal, X } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { useScrollLock } from "@/lib/hooks";
 import { EASE_EXPO } from "@/components/motion-primitives";
 import { Portal } from "@/components/portal";
+import { GalleryModal } from "@/components/gallery-modal";
 import { withBase } from "@/lib/assets";
+import {
+  getOriginLabel,
+  getStatusLabel,
+  supportsVersion,
+  supportsVisibility,
+} from "@/lib/project-meta";
 import type { Project } from "@/lib/types";
 
 export function ProjectDetailModal({
@@ -17,23 +24,30 @@ export function ProjectDetailModal({
 }) {
   const { lang, t } = useApp();
   const [activeShot, setActiveShot] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const backdropMouseDown = useRef(false);
 
   useScrollLock(Boolean(project));
 
   useEffect(() => {
     setActiveShot(0);
+    setGalleryOpen(false);
   }, [project?.slug]);
 
   useEffect(() => {
-    if (!project) return;
+    if (!project || galleryOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [project, onClose]);
+  }, [project, galleryOpen, onClose]);
 
   const shots = project?.screenshots?.filter(Boolean) || [];
+  const originLabel = project ? getOriginLabel(project.category, project.origin, lang) : null;
+  const statusLabel = project ? getStatusLabel(project.status, lang) : null;
+  const showVersion = Boolean(project && supportsVersion(project.category) && project.version);
+  const showVisibility = Boolean(project && supportsVisibility(project.category) && project.visibility);
 
   return (
     <Portal>
@@ -41,14 +55,20 @@ export function ProjectDetailModal({
         {project && (
           <motion.div
             className="dev-modal-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.18 } }}
-          onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={project.name}
-        >
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.18 } }}
+            onMouseDown={(e) => {
+              backdropMouseDown.current = e.target === e.currentTarget;
+            }}
+            onClick={(e) => {
+              if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+              backdropMouseDown.current = false;
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.name}
+          >
           <motion.div
             className="dev-modal project-detail-modal"
             initial={{ opacity: 0, y: 16, scale: 0.975, filter: "blur(6px)" }}
@@ -63,7 +83,7 @@ export function ProjectDetailModal({
                   <h2 className="h2" style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.65rem)" }}>
                     {project.name}
                   </h2>
-                  {project.version && (
+                  {showVersion && (
                     <span className="mono-label" style={{ fontSize: 11 }}>
                       v{project.version}
                     </span>
@@ -71,16 +91,20 @@ export function ProjectDetailModal({
                 </div>
 
                 <div className="project-detail-badges">
-                  <span className="tag">
-                    {project.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
-                    {t.projectsPage[project.origin === "vibe" ? "vibe" : "hand"]}
-                  </span>
-                  <span className="tag">
-                    {project.visibility === "public" ? <GitBranch size={11} /> : <Lock size={11} />}
-                    {t.projectsPage[project.visibility === "public" ? "pub" : "priv"]}
-                  </span>
-                  {project.status && <span className="tag">{project.status}</span>}
                   <span className="tag">{t.projectsPage.cats[project.category]}</span>
+                  {originLabel && (
+                    <span className="tag">
+                      {project.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
+                      {originLabel}
+                    </span>
+                  )}
+                  {showVisibility && (
+                    <span className="tag">
+                      {project.visibility === "public" ? <GitBranch size={11} /> : <Lock size={11} />}
+                      {t.projectsPage[project.visibility === "public" ? "pub" : "priv"]}
+                    </span>
+                  )}
+                  {statusLabel && <span className="tag">{statusLabel}</span>}
                 </div>
               </div>
 
@@ -91,12 +115,35 @@ export function ProjectDetailModal({
 
             {shots.length > 0 && (
               <div className="project-shots-wrap">
-                <div className="project-shot-stage">
+                <div
+                  className="project-shot-stage"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setGalleryOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setGalleryOpen(true);
+                    }
+                  }}
+                  aria-label={lang === "fa" ? "باز کردن در نمای گالری" : "Open in gallery view"}
+                >
                   <img
+                    className="project-shot-ambient"
+                    src={withBase(shots[activeShot] || shots[0])}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <img
+                    className="project-shot-main"
                     src={withBase(shots[activeShot] || shots[0])}
                     alt={`${project.name} screenshot ${activeShot + 1}`}
                     loading="lazy"
                   />
+                  <span className="project-shot-expand">
+                    <Maximize2 size={13} />
+                    <span>{lang === "fa" ? "نمای گالری" : "Gallery"}</span>
+                  </span>
                 </div>
                 {shots.length > 1 && (
                   <div className="project-shot-thumbs">
@@ -155,6 +202,20 @@ export function ProjectDetailModal({
         </motion.div>
       )}
     </AnimatePresence>
+    {project && shots.length > 0 && (
+      <GalleryModal
+        open={galleryOpen}
+        initialIndex={activeShot}
+        onClose={() => setGalleryOpen(false)}
+        lockScroll={false}
+        items={shots.map((src, idx) => ({
+          src,
+          title: project.name,
+          subtitle: `${idx + 1} / ${shots.length}`,
+          alt: `${project.name} ${idx + 1}`,
+        }))}
+      />
+    )}
     </Portal>
   );
 }

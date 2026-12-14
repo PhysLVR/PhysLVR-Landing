@@ -7,7 +7,9 @@
     "dev": "vite --port 3000 --host",
     "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --port 3000 --host",
-    "art:optimize": "node scripts/optimize-art.mjs"
+    "art:optimize": "node scripts/optimize-art.mjs",
+    "verify:push": "node scripts/verify-push.mjs",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "framer-motion": "^12.6.0",

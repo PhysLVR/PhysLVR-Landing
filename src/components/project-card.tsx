@@ -1,5 +1,11 @@
 import { ExternalLink, GitBranch, Lock, Pencil, Sparkles, Terminal, Trash2 } from "lucide-react";
 import { useApp } from "@/context/app-context";
+import {
+  getOriginLabel,
+  getStatusLabel,
+  supportsVersion,
+  supportsVisibility,
+} from "@/lib/project-meta";
 import type { Project } from "@/lib/types";
 
 export function ProjectCard({
@@ -13,6 +19,10 @@ export function ProjectCard({
 }) {
   const { lang, t, devToolsActive } = useApp();
   const p = project;
+  const originLabel = getOriginLabel(p.category, p.origin, lang);
+  const statusLabel = getStatusLabel(p.status, lang);
+  const showVersion = supportsVersion(p.category) && Boolean(p.version);
+  const showVisibility = supportsVisibility(p.category) && Boolean(p.visibility);
 
   return (
     <article className="card card-hover project-card">
@@ -21,7 +31,7 @@ export function ProjectCard({
           <h3 className="card-title" style={{ marginBottom: 4 }}>
             {p.name}
           </h3>
-          {p.version && (
+          {showVersion && (
             <span style={{ fontSize: 12, fontFamily: "var(--font-en)", color: "var(--text-faint)" }}>
               v{p.version}
             </span>
@@ -29,15 +39,19 @@ export function ProjectCard({
         </div>
 
         <div className="project-badges">
-          <span className={`badge ${p.origin === "vibe" ? "badge-accent" : ""}`}>
-            {p.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
-            {p.origin === "vibe" ? t.projectsPage.vibe : t.projectsPage.hand}
-          </span>
-          <span className={`badge ${p.visibility === "public" ? "badge-green" : ""}`}>
-            {p.visibility === "public" ? <GitBranch size={11} /> : <Lock size={11} />}
-            {p.visibility === "public" ? t.projectsPage.pub : t.projectsPage.priv}
-          </span>
-          <span className="badge badge-amber">{p.status}</span>
+          {originLabel && (
+            <span className={`badge ${p.origin === "vibe" ? "badge-accent" : ""}`}>
+              {p.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
+              {originLabel}
+            </span>
+          )}
+          {showVisibility && (
+            <span className={`badge ${p.visibility === "public" ? "badge-green" : ""}`}>
+              {p.visibility === "public" ? <GitBranch size={11} /> : <Lock size={11} />}
+              {p.visibility === "public" ? t.projectsPage.pub : t.projectsPage.priv}
+            </span>
+          )}
+          {statusLabel && <span className="badge badge-amber">{statusLabel}</span>}
         </div>
       </div>
 

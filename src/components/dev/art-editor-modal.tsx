@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Save, Upload, X } from "lucide-react";
 import { Portal } from "@/components/portal";
 import { saveArtItem } from "@/lib/cms-client";
@@ -22,6 +22,7 @@ export function ArtEditorModal({
   const [preview, setPreview] = useState<string>(item?.src || "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const backdropMouseDown = useRef(false);
 
   function handleFileChange(f: File | null) {
     if (!f) return;
@@ -71,7 +72,16 @@ export function ArtEditorModal({
 
   return (
     <Portal>
-      <div className="dev-modal-backdrop" onClick={onClose}>
+      <div
+        className="dev-modal-backdrop"
+        onMouseDown={(e) => {
+          backdropMouseDown.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+          backdropMouseDown.current = false;
+        }}
+      >
       <div className="dev-modal" style={{ maxWidth: 620 }} onClick={(e) => e.stopPropagation()}>
         <div className="dev-modal-head">
           <h2 className="h2" style={{ fontSize: "1.2rem" }}>

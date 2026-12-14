@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Save, Trash2, X } from "lucide-react";
 import { Portal } from "@/components/portal";
 import { useApp, type SiteContent } from "@/context/app-context";
@@ -9,6 +9,7 @@ export function AboutEditorModal({ onClose }: { onClose: () => void }) {
   const [draft, setDraft] = useState<SiteContent>(() => JSON.parse(JSON.stringify(content)));
   const [editLang, setEditLang] = useState<"fa" | "en">(lang);
   const [saving, setSaving] = useState(false);
+  const backdropMouseDown = useRef(false);
 
   const about = draft[editLang].aboutPage;
 
@@ -26,7 +27,16 @@ export function AboutEditorModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Portal>
-      <div className="dev-modal-backdrop" onClick={onClose}>
+      <div
+        className="dev-modal-backdrop"
+        onMouseDown={(e) => {
+          backdropMouseDown.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+          backdropMouseDown.current = false;
+        }}
+      >
       <div className="dev-modal" onClick={(e) => e.stopPropagation()}>
         <div className="dev-modal-head">
           <h2 className="h2" style={{ fontSize: "1.2rem" }}>

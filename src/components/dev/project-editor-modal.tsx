@@ -3,6 +3,13 @@ import { ImagePlus, Save, Trash2, X } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { Portal } from "@/components/portal";
 import { saveProjectsData, uploadImageFile } from "@/lib/cms-client";
+import {
+  ORIGIN_OPTIONS_BY_CATEGORY,
+  STATUS_OPTIONS_BY_CATEGORY,
+  TAG_SUGGESTIONS_BY_CATEGORY,
+  supportsVersion,
+  supportsVisibility,
+} from "@/lib/project-meta";
 import type { Category, Origin, Project, Status, Visibility } from "@/lib/types";
 
 export function ProjectEditorModal({
@@ -15,13 +22,22 @@ export function ProjectEditorModal({
   const { projectsData, setProjectsData } = useApp();
   const isEdit = Boolean(project);
 
+  const initialCat: Category = project?.category || "code";
   const [name, setName] = useState(project?.name || "");
   const [slug, setSlug] = useState(project?.slug || "");
-  const [category, setCategory] = useState<Category>(project?.category || "code");
-  const [origin, setOrigin] = useState<Origin>(project?.origin || "vibe");
-  const [visibility, setVisibility] = useState<Visibility>(project?.visibility || "public");
-  const [status, setStatus] = useState<Status>(project?.status || "stable");
-  const [version, setVersion] = useState(project?.version || "1.0.0");
+  const [category, setCategory] = useState<Category>(initialCat);
+  const [origin, setOrigin] = useState<"" | Origin>(
+    project ? project.origin || "" : initialCat === "code" ? "vibe" : "hand"
+  );
+  const [visibility, setVisibility] = useState<"" | Visibility>(
+    project?.visibility || (initialCat === "code" ? "public" : "")
+  );
+  const [status, setStatus] = useState<"" | Status>(
+    project?.status || (initialCat === "code" ? "stable" : "")
+  );
+  const [version, setVersion] = useState(
+    supportsVersion(initialCat) ? project?.version || (project ? "" : "1.0.0") : ""
+  );
   const [repoUrl, setRepoUrl] = useState(project?.repoUrl || "");
   const [demoUrl, setDemoUrl] = useState(project?.demoUrl || "");
   const [tags, setTags] = useState(project?.tags.join(", ") || "");
@@ -36,6 +52,52 @@ export function ProjectEditorModal({
   const [error, setError] = useState("");
 
   const shotFileRef = useRef<HTMLInputElement | null>(null);
+  const backdropMouseDown = useRef(false);
+
+  const showVersion = supportsVersion(category);
+  const showVisibility = supportsVisibility(category);
+  const originOptions = ORIGIN_OPTIONS_BY_CATEGORY[category];
+  const statusOptions = STATUS_OPTIONS_BY_CATEGORY[category];
+  const tagSuggestions = TAG_SUGGESTIONS_BY_CATEGORY[category];
+
+  const currentTagList = tags
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+  function handleCategoryChange(nextCat: Category) {
+    setCategory(nextCat);
+
+    const validOrigins = new Set(ORIGIN_OPTIONS_BY_CATEGORY[nextCat].map((o) => o.value));
+    if (!validOrigins.has(origin)) {
+      setOrigin(nextCat === "code" ? "vibe" : "");
+    }
+
+    const validStatuses = new Set(STATUS_OPTIONS_BY_CATEGORY[nextCat].map((s) => s.value));
+    if (!validStatuses.has(status)) {
+      setStatus(nextCat === "code" ? "stable" : "");
+    }
+
+    if (!supportsVersion(nextCat)) {
+      setVersion("");
+    } else if (!version) {
+      setVersion("1.0.0");
+    }
+
+    if (!supportsVisibility(nextCat)) {
+      setVisibility("");
+    } else if (!visibility) {
+      setVisibility("public");
+    }
+  }
+
+  function toggleSuggestedTag(tag: string) {
+    const exists = currentTagList.some((t) => t.toLowerCase() === tag.toLowerCase());
+    const next = exists
+      ? currentTagList.filter((t) => t.toLowerCase() !== tag.toLowerCase())
+      : [...currentTagList, tag];
+    setTags(next.join(", "));
+  }
 
   async function handleUploadShots(files: FileList | null) {
     if (!files || files.length === 0) return;
@@ -83,13 +145,13 @@ export function ProjectEditorModal({
       slug: cleanSlug,
       name: name.trim(),
       category,
-      origin,
-      visibility,
-      status,
-      version: version.trim() || undefined,
-      repoUrl: repoUrl.trim() || undefined,
+      origin: origin || undefined,
+      visibility: showVisibility && visibility ? visibility : undefined,
+      status: status || undefined,
+      version: showVersion && version.trim() ? version.trim() : undefined,
+      repoUrl: showVisibility && repoUrl.trim() ? repoUrl.trim() : undefined,
       demoUrl: demoUrl.trim() || undefined,
-      tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+      tags: currentTagList,
       screenshots: screenshots.length > 0 ? screenshots : undefined,
       desc: { fa: descFa.trim(), en: descEn.trim() },
       detail: { fa: detailFa.trim(), en: detailEn.trim() },
@@ -116,7 +178,16 @@ export function ProjectEditorModal({
 
   return (
     <Portal>
-      <div className="dev-modal-backdrop" onClick={onClose}>
+      <div
+        className="dev-modal-backdrop"
+        onMouseDown={(e) => {
+          backdropMouseDown.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+          backdropMouseDown.current = false;
+        }}
+      >
       <div className="dev-modal dev-modal-wide" onClick={(e) => e.stopPropagation()}>
         <div className="dev-modal-head">
           <h2 className="h2" style={{ fontSize: "1.2rem" }}>
@@ -150,50 +221,133 @@ export function ProjectEditorModal({
             </div>
 
             <div className="field">
-              <label>دسته / نحوه ساخت / دسترسی / وضعیت</label>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
-                <select className="select" value={category} onChange={(e) => setCategory(e.target.value as Category)}>
-                  <option value="code">Code</option>
-                  <option value="design">Design</option>
-                  <option value="content">Content</option>
+              <label>
+                {category === "code"
+                  ? "دسته / نحوه ساخت / دسترسی / وضعیت"
+                  : "دسته / روش اجرا / وضعیت"}
+              </label>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: showVisibility ? "repeat(4, 1fr)" : "repeat(3, 1fr)",
+                  gap: 6,
+                }}
+              >
+                <select
+                  className="select"
+                  value={category}
+                  onChange={(e) => handleCategoryChange(e.target.value as Category)}
+                >
+                  <option value="code">کد (Code)</option>
+                  <option value="design">طراحی (Design)</option>
+                  <option value="content">محتوا (Content)</option>
                 </select>
-                <select className="select" value={origin} onChange={(e) => setOrigin(e.target.value as Origin)}>
-                  <option value="vibe">Vibe</option>
-                  <option value="hand">Hand</option>
+
+                <select className="select" value={origin} onChange={(e) => setOrigin(e.target.value as "" | Origin)}>
+                  {originOptions.map((opt) => (
+                    <option key={opt.value || "none"} value={opt.value}>
+                      {opt.fa}
+                    </option>
+                  ))}
                 </select>
-                <select className="select" value={visibility} onChange={(e) => setVisibility(e.target.value as Visibility)}>
-                  <option value="public">Public</option>
-                  <option value="private">Private</option>
-                </select>
-                <select className="select" value={status} onChange={(e) => setStatus(e.target.value as Status)}>
-                  <option value="stable">stable</option>
-                  <option value="beta">beta</option>
-                  <option value="alpha">alpha</option>
-                  <option value="wip">wip</option>
+
+                {showVisibility && (
+                  <select
+                    className="select"
+                    value={visibility}
+                    onChange={(e) => setVisibility(e.target.value as "" | Visibility)}
+                  >
+                    <option value="public">عمومی (Public)</option>
+                    <option value="private">خصوصی (Private)</option>
+                  </select>
+                )}
+
+                <select className="select" value={status} onChange={(e) => setStatus(e.target.value as "" | Status)}>
+                  {statusOptions.map((opt) => (
+                    <option key={opt.value || "none"} value={opt.value}>
+                      {opt.fa}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
 
             <div className="field">
-              <label>نسخه و تگ‌ها (با کاما)</label>
-              <div style={{ display: "grid", gridTemplateColumns: "90px 1fr", gap: 8 }}>
-                <input className="input" dir="ltr" value={version} onChange={(e) => setVersion(e.target.value)} placeholder="1.0.0" />
-                <input className="input" dir="ltr" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="React, Vite, TS" />
+              <label>{showVersion ? "نسخه و تگ‌ها (با کاما)" : "تگ‌ها و ابزارها (با کاما)"}</label>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: showVersion ? "90px 1fr" : "1fr",
+                  gap: 8,
+                }}
+              >
+                {showVersion && (
+                  <input
+                    className="input"
+                    dir="ltr"
+                    value={version}
+                    onChange={(e) => setVersion(e.target.value)}
+                    placeholder="1.0.0"
+                  />
+                )}
+                <input
+                  className="input"
+                  dir="ltr"
+                  value={tags}
+                  onChange={(e) => setTags(e.target.value)}
+                  placeholder={tagSuggestions.slice(0, 3).join(", ")}
+                />
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+                {tagSuggestions.map((tag) => {
+                  const active = currentTagList.some((t) => t.toLowerCase() === tag.toLowerCase());
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      className={`filter-btn ${active ? "active" : ""}`}
+                      style={{ fontSize: 11.5, padding: "4px 10px" }}
+                      onClick={() => toggleSuggestedTag(tag)}
+                    >
+                      {active ? `✓ ${tag}` : `+ ${tag}`}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="field">
-              <label>لینک مخزن (GitHub)</label>
-              <input className="input" dir="ltr" value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} placeholder="https://github.com/..." />
-            </div>
+            {showVisibility && (
+              <div className="field">
+                <label>لینک مخزن (GitHub)</label>
+                <input
+                  className="input"
+                  dir="ltr"
+                  value={repoUrl}
+                  onChange={(e) => setRepoUrl(e.target.value)}
+                  placeholder="https://github.com/..."
+                />
+              </div>
+            )}
 
             <div className="field">
-              <label>لینک دمو (اختیاری)</label>
-              <input className="input" dir="ltr" value={demoUrl} onChange={(e) => setDemoUrl(e.target.value)} placeholder="https://..." />
+              <label>
+                {category === "code"
+                  ? "لینک دمو (اختیاری)"
+                  : category === "design"
+                  ? "لینک مشاهده / Behance / Figma (اختیاری)"
+                  : "لینک مشاهده / منبع (اختیاری)"}
+              </label>
+              <input
+                className="input"
+                dir="ltr"
+                value={demoUrl}
+                onChange={(e) => setDemoUrl(e.target.value)}
+                placeholder="https://..."
+              />
             </div>
 
             <div className="field field-full">
-              <label>اسکرین‌شات‌ها (Screenshots)</label>
+              <label>{category === "code" ? "اسکرین‌شات‌ها (Screenshots)" : "تصاویر نمونه کار"}</label>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <input
                   ref={shotFileRef}
@@ -210,7 +364,7 @@ export function ProjectEditorModal({
                   onClick={() => shotFileRef.current?.click()}
                 >
                   <ImagePlus size={14} />
-                  <span>{uploadingShot ? "در حال آپلود..." : "آپلود اسکرین‌شات"}</span>
+                  <span>{uploadingShot ? "در حال آپلود..." : "آپلود تصویر"}</span>
                 </button>
                 <input
                   className="input"

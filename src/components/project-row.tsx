@@ -4,6 +4,7 @@ import { ArrowUpLeft, ArrowUpRight, ExternalLink, Images, Pencil, Trash2 } from 
 import { useApp } from "@/context/app-context";
 import { useHoverable } from "@/lib/hooks";
 import { EASE_EXPO } from "@/components/motion-primitives";
+import { getOriginLabel, getStatusLabel, supportsVersion } from "@/lib/project-meta";
 import type { Project } from "@/lib/types";
 
 /**
@@ -37,12 +38,12 @@ export function ProjectRow({
   const meta = useMemo(
     () =>
       [
-        p.version ? `v${p.version}` : null,
-        p.status || null,
-        t.projectsPage[p.origin === "vibe" ? "vibe" : "hand"],
+        supportsVersion(p.category) && p.version ? `v${p.version}` : null,
+        getStatusLabel(p.status, lang),
+        getOriginLabel(p.category, p.origin, lang),
         shotCount > 0 ? `${shotCount} ${lang === "fa" ? "تصویر" : "shots"}` : null,
       ].filter(Boolean) as string[],
-    [p.version, p.status, p.origin, t, shotCount, lang]
+    [p.category, p.version, p.status, p.origin, shotCount, lang]
   );
 
   const handlers = hoverable

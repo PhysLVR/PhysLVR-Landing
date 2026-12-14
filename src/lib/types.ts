@@ -5,18 +5,18 @@ export type MotionPref = "auto" | "reduced";
 export type Category = "code" | "design" | "content";
 export type Origin = "vibe" | "hand";
 export type Visibility = "public" | "private";
-export type Status = "alpha" | "beta" | "stable" | "wip";
+export type Status = "alpha" | "beta" | "stable" | "wip" | "final" | "concept" | "published";
 
 export interface Project {
   slug: string;
   name: string;
   category: Category;
-  origin: Origin;
-  visibility: Visibility;
+  origin?: Origin;
+  visibility?: Visibility;
   repoUrl?: string;
   demoUrl?: string;
   version?: string;
-  status: Status;
+  status?: Status;
   tags: string[];
   screenshots?: string[];
   desc: { en: string; fa: string };

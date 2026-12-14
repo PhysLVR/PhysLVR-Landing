@@ -53,6 +53,7 @@ export function BlogEditorModal({ post, defaultLang, onClose, onSaved }: Props) 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const imgInputRef = useRef<HTMLInputElement | null>(null);
   const coverInputRef = useRef<HTMLInputElement | null>(null);
+  const backdropMouseDown = useRef(false);
 
   const previewHtml = useMemo(() => {
     if (format === "html") return body;
@@ -239,7 +240,16 @@ export function BlogEditorModal({ post, defaultLang, onClose, onSaved }: Props) 
 
   return (
     <Portal>
-      <div className="dev-modal-backdrop" onClick={onClose}>
+      <div
+        className="dev-modal-backdrop"
+        onMouseDown={(e) => {
+          backdropMouseDown.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+          backdropMouseDown.current = false;
+        }}
+      >
       <div className="dev-modal dev-modal-wide" onClick={(e) => e.stopPropagation()}>
         <div className="dev-modal-head">
           <h2 className="h2" style={{ fontSize: "1.25rem" }}>

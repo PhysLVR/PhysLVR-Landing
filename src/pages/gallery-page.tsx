@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ImagePlus, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
+import { ImagePlus, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { usePageSeo } from "@/lib/seo";
 import { withBase } from "@/lib/assets";
 import { deleteArtItem, saveArtItem } from "@/lib/cms-client";
 import { Reveal, PageShell } from "@/components/motion-primitives";
-import { Portal } from "@/components/portal";
+import { GalleryModal } from "@/components/gallery-modal";
 import type { ArtItem } from "@/lib/types";
 
 const ArtEditorModal = import.meta.env.DEV
@@ -17,7 +16,7 @@ export function GalleryPage() {
   const { lang, t, content, devToolsActive } = useApp();
   const [items, setItems] = useState<ArtItem[]>([]);
   const [filter, setFilter] = useState<"all" | "sketch" | "photo">("all");
-  const [lightbox, setLightbox] = useState<ArtItem | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [editing, setEditing] = useState<ArtItem | null | undefined>(undefined);
   const [dragOver, setDragOver] = useState(false);
   const [droppingCount, setDroppingCount] = useState(0);
@@ -196,7 +195,7 @@ export function GalleryPage() {
                   <div>
                     <div
                       className={`art-frame ratio-${item.ratio || "auto"}`}
-                      onClick={() => setLightbox(item)}
+                      onClick={() => setLightboxIndex(idx)}
                     >
                       <img src={withBase(item.src)} alt={item.title || "Gallery item"} loading="lazy" />
                     </div>
@@ -245,58 +244,17 @@ export function GalleryPage() {
         </div>
       </section>
 
-      <Portal>
-        <AnimatePresence>
-          {lightbox && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="dev-modal-backdrop"
-              onClick={() => setLightbox(null)}
-            >
-              <motion.div
-                initial={{ scale: 0.96, filter: "blur(6px)" }}
-                animate={{ scale: 1, filter: "blur(0px)" }}
-                exit={{ scale: 0.97, opacity: 0, transition: { duration: 0.18 } }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                style={{ position: "relative", maxWidth: "90vw", maxHeight: "90vh" }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  type="button"
-                  className="icon-btn"
-                  style={{
-                    position: "absolute",
-                    top: -44,
-                    insetInlineEnd: 0,
-                    background: "rgba(10,12,18,0.6)",
-                    color: "#fff",
-                    border: "1px solid rgba(255,255,255,0.2)",
-                  }}
-                  onClick={() => setLightbox(null)}
-                >
-                  <X size={16} />
-                </button>
-                <img
-                  src={withBase(lightbox.src)}
-                  alt={lightbox.title || "Preview"}
-                  style={{
-                    maxHeight: "82vh",
-                    borderRadius: "var(--r-xs)",
-                    border: "1px solid var(--border-strong)",
-                  }}
-                />
-                {(lightbox.title || lightbox.medium) && (
-                  <div style={{ marginTop: 10, textAlign: "center", color: "#fff", fontSize: 14 }}>
-                    {lightbox.title} {lightbox.medium ? `— ${lightbox.medium}` : ""}
-                  </div>
-                )}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Portal>
+      <GalleryModal
+        open={lightboxIndex !== null}
+        initialIndex={lightboxIndex ?? 0}
+        onClose={() => setLightboxIndex(null)}
+        items={visible.map((item) => ({
+          src: item.src,
+          title: item.title,
+          subtitle: item.medium,
+          alt: item.title || "Gallery item",
+        }))}
+      />
 
       {import.meta.env.DEV && editing !== undefined && ArtEditorModal && (
         <Suspense fallback={null}>

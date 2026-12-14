@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Save, X } from "lucide-react";
 import { Portal } from "@/components/portal";
 import { useApp, type SiteContent } from "@/context/app-context";
@@ -10,6 +10,7 @@ export function SiteEditorModal({ onClose }: { onClose: () => void }) {
   const [editLang, setEditLang] = useState<"fa" | "en">(lang);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const backdropMouseDown = useRef(false);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -30,7 +31,16 @@ export function SiteEditorModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Portal>
-      <div className="dev-modal-backdrop" onClick={onClose}>
+      <div
+        className="dev-modal-backdrop"
+        onMouseDown={(e) => {
+          backdropMouseDown.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (backdropMouseDown.current && e.target === e.currentTarget) onClose();
+          backdropMouseDown.current = false;
+        }}
+      >
       <div className="dev-modal" onClick={(e) => e.stopPropagation()}>
         <div className="dev-modal-head">
           <h2 className="h2" style={{ fontSize: "1.2rem" }}>

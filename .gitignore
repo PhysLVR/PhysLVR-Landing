@@ -1,5 +1,42 @@
-node_modules
-dist
-.DS_Store
-*.local
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & secrets
 .env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+
+# Private / unpublished local folders & blog drafts
+private/
+_drafts/
+content/blog/_*.md
+content/blog/_*.html
+!content/blog/_template.md
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, backups & archives
+*.log
+*.tmp
+*.bak
+*.zip
+*.rar
+*.7z
+*.tar.gz

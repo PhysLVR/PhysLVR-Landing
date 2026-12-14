@@ -8,6 +8,7 @@
       "visibility": "private",
       "status": "alpha",
       "version": "1.0.1",
+      "demoUrl": "https://physlvr.github.io/lector-site/#/home",
       "tags": [
         "Svelte 5",
         "TypeScript",
