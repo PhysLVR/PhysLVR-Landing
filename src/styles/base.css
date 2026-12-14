@@ -1,162 +1,49 @@
-/* ─── Fonts (self-hosted, unicode-range subsets) ─── */
-
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-300-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-400-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-500-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-600-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-700-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-arabic-800-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-
-/* latin subsets */
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-300-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-500-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-600-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-700-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/vazirmatn-latin-800-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype-variations");
-}
-
-/* ─── Reset & base ─── */
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/*
+  scrollbar-gutter: stable keeps the scrollbar column reserved at all times,
+  so page switches and scroll-locking never shift the layout horizontally.
+*/
 html {
-  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-html.boot-fa body {
-  opacity: 0;
+html:has(body.scroll-locked) {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--text-1);
-  font-family: var(--font-body, var(--font-en));
-  font-size: 15.5px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  transition: opacity 0.22s ease;
-  display: flex;
-  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 1.7;
+  transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+  overflow-x: clip;
 }
 
-main {
-  flex: 1;
+body.scroll-locked {
+  overflow-y: hidden;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-fa);
+  line-height: 1.9;
 }
 
 ::selection {
-  background: rgba(94, 234, 212, 0.25);
-  color: var(--text-1);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-line);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-img {
-  max-width: 100%;
-  display: block;
+  background: var(--blue);
+  color: #fff;
 }
 
 a {
@@ -164,111 +51,184 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font: inherit;
-  cursor: pointer;
+  color: inherit;
 }
 
-/* thin dark scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--surface-3) transparent;
-}
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--surface-3);
-  border-radius: 8px;
-  border: 2px solid var(--bg);
+img {
+  max-width: 100%;
+  display: block;
 }
 
-h1, h2, h3, h4 {
-  margin: 0;
-  font-weight: 650;
-  line-height: 1.35;
+/* Focus ring: sharp rectangle outline, consistent with the shape language */
+:focus-visible {
+  outline: 1.5px solid var(--blue-bright);
+  outline-offset: 3px;
 }
 
-html[data-lang="fa"] {
-  line-height: 1.9;
-}
-html[data-lang="fa"] body {
-  line-height: 1.9;
-}
-html[data-lang="fa"] h1, html[data-lang="fa"] h2, html[data-lang="fa"] h3 {
-  line-height: 1.6;
-}
+/* ── Layout ─────────────────────────────────────────────── */
 
-/* layout primitives */
 .wrap {
-  max-width: var(--maxw);
+  width: 100%;
+  max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 32px);
+  padding-inline: clamp(20px, 4.5vw, 40px);
 }
 
 .section {
-  padding-block: clamp(52px, 8vw, 96px);
+  padding-block: clamp(56px, 7.5vw, 104px);
+  scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
-.section-head {
-  margin-bottom: clamp(28px, 4vw, 44px);
+.section-tight {
+  padding-block: clamp(36px, 5vw, 64px);
 }
 
-.eyebrow {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-3);
-  margin-bottom: 12px;
+/* ── Type ───────────────────────────────────────────────── */
+
+/* Mono micro-label — the technical voice of the design */
+.mono-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
-html[data-lang="en"] .eyebrow {
-  font-family: var(--font-en);
-  letter-spacing: 0.22em;
+
+html[lang="fa"] .mono-label {
+  font-family: var(--font-fa);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+/* Square status dot — replaces round bullets */
+.mono-label .sq-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--blue-bright);
+  display: inline-block;
+  animation: sq-blink 2.4s var(--ease-smooth) infinite;
+}
+
+@keyframes sq-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+  font-weight: 640;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+
+html[lang="fa"] .h1 {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.34;
 }
 
 .h2 {
-  font-size: clamp(24px, 3.4vw, 34px);
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+}
+
+html[lang="fa"] .h2 {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.42;
+}
+
+.h3 {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.4;
+}
+
+html[lang="fa"] .h3 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Two-tone headline: muted statement + bright statement */
+.h1 .tone-muted,
+.hero-title .tone-muted {
+  color: var(--text-faint);
+}
+
+html[lang="fa"] .h1 .tone-muted,
+html[lang="fa"] .hero-title .tone-muted {
+  color: var(--text-faint);
+}
+
+.tone-blue {
+  color: var(--blue-bright);
 }
 
 .lead {
-  color: var(--text-2);
+  margin: 18px 0 0;
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  color: var(--text-muted);
   max-width: 62ch;
-  margin-top: 12px;
-  font-size: 15.5px;
+  line-height: 1.75;
 }
 
-/* strata divider */
-.strata-line {
-  height: 1px;
+html[lang="fa"] .lead {
+  line-height: 1.95;
+}
+
+/* ── Structural language: rules and columns, not cards ─── */
+
+.rule {
   border: 0;
+  height: 1px;
+  background: var(--border);
   margin: 0;
-  background: linear-gradient(90deg, transparent, var(--line-strong) 22%, var(--line-strong) 78%, transparent);
 }
 
-/* reveal animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+.rule-strong {
+  border: 0;
+  height: 1px;
+  background: var(--border-strong);
+  margin: 0;
 }
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+/* Soft atmospheric mist & subtle tonal diffusion (no harsh grid) */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(85% 55% at 50% 0%, var(--scene-glow-1) 0%, transparent 68%),
+    radial-gradient(60% 45% at 12% 35%, var(--scene-glow-2) 0%, transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.001s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001s !important;
+  .mono-label .sq-dot {
+    animation: none;
   }
 }

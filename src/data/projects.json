@@ -1,0 +1,57 @@
+{
+  "projects": [
+    {
+      "slug": "lector-engine",
+      "name": "Lector Engine",
+      "category": "code",
+      "origin": "vibe",
+      "visibility": "private",
+      "status": "alpha",
+      "version": "1.0.1",
+      "tags": [
+        "Svelte 5",
+        "TypeScript",
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "PWA",
+        "KaTeX",
+        "Mermaid"
+      ],
+      "desc": {
+        "fa": "محیط یادگیری تعاملی شامل موتور درس‌سازی و پک‌های آموزشی.",
+        "en": "An interactive learning environment: engine + course packs."
+      },
+      "detail": {
+        "fa": "نمایش درس‌ها با بلاک‌های ساختاریافته (فرمول‌های KaTeX، نمودار Mermaid، جدول و مراحل حل) همراه با ویجت‌های تعاملی فیزیک (تداخل یانگ، موج الکترومغناطیسی، آینه، عدسی، فیلم نازک) و سیستم مرور با فلش‌کارت و دفتر اشتباهات.",
+        "en": "Structured lessons rendered from typed blocks — KaTeX formulas, Mermaid diagrams, tables, step-by-steps — plus interactive physics widgets (Young's interference, EM waves, mirrors, lenses, thin films) and spaced-repetition flashcards with a mistake notebook."
+      }
+    },
+    {
+      "slug": "promptam",
+      "name": "Promptam",
+      "category": "code",
+      "origin": "vibe",
+      "visibility": "public",
+      "repoUrl": "https://github.com/PhysLVR/Promptam",
+      "version": "1.6.0",
+      "status": "stable",
+      "tags": [
+        "PWA",
+        "Vanilla JS",
+        "Vite",
+        "localStorage",
+        "offline-first"
+      ],
+      "desc": {
+        "en": "A lightweight, offline-first PWA for organizing and running prompts quickly.",
+        "fa": "یک PWA سبک و آفلاین برای مرتب‌کردن و اجرای سریع پرامپت‌ها."
+      },
+      "detail": {
+        "en": "Quick search with /, color-coded categories and tags, pinned prompts, {{variables}} with fill-in forms, one-click copy and direct launch to ChatGPT, Claude, Perplexity, Grok, Gemini and DeepSeek, plus JSON backup.",
+        "fa": "جست‌وجوی سریع با کلید /، دسته‌بندی رنگی، سنجاق پرامپت‌های پرکاربرد، متغیرهای {{…}} با فرم پرکردن، کپی و ارسال مستقیم به ChatGPT، Claude، Perplexity، Grok، Gemini و DeepSeek و پشتیبان‌گیری JSON."
+      }
+    }
+  ],
+  "comingSoon": []
+}

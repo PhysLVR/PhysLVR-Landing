@@ -1,99 +1,113 @@
-/* ─── Blog content pipeline (server-side) ───
-   content/blog/<slug>.<lang>.<md|html>
-   - md   → optional frontmatter (--- title/tags/excerpt/date ---) + Markdown body
-   - html → optional `<!--META {json}-->` first comment + raw HTML body
-   Files starting with `_` are templates/drafts and never published. */
+import { renderMarkdownWithMath } from "./markdown";
+import type { BlogKind, BlogPost, Lang } from "./types";
 
-import fs from "fs";
-import path from "path";
-import { marked } from "marked";
-import type { Lang } from "@/lib/dict";
+const rawFiles = import.meta.glob("/content/blog/*.{md,html}", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
 
-export type PostMeta = {
-  slug: string;
-  lang: Lang;
-  title: string;
-  tags: string[];
-  excerpt?: string;
-  date?: string;
-  format: "md" | "html";
-};
-
-export type Post = PostMeta & { html: string; langs: Lang[] };
-
-const BLOG_DIR = path.join(process.cwd(), "content", "blog");
-
-marked.setOptions({ gfm: true, breaks: false });
-
-function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
-  if (!raw.startsWith("---")) return { meta: {}, body: raw };
-  const end = raw.indexOf("\n---", 3);
-  if (end === -1) return { meta: {}, body: raw };
-  const head = raw.slice(4, end);
-  const body = raw.slice(raw.indexOf("\n", end + 4) + 1);
-  const meta: Record<string, string> = {};
-  for (const line of head.split("\n")) {
-    const m = line.match(/^(\w[\w-]*):\s*(.*)$/);
-    if (m) meta[m[1]] = m[2].trim().replace(/^["']|["']$/g, "");
-  }
-  return { meta, body };
+function normalizeKind(val: unknown): BlogKind {
+  if (val === "note" || val === "poem") return val;
+  return "article";
 }
 
-function parseHtmlMeta(raw: string): { meta: Record<string, string>; body: string } {
-  const m = raw.match(/^\s*<!--META\s*([\s\S]*?)-->/);
+function parseFrontmatter(raw: string): { meta: Record<string, string | string[]>; body: string } {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) return { meta: {}, body: raw };
-  try {
-    return { meta: JSON.parse(m[1]), body: raw.replace(m[0], "") };
-  } catch {
-    return { meta: {}, body: raw };
+  const meta: Record<string, string | string[]> = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const idx = line.indexOf(":");
+    if (idx === -1) continue;
+    const key = line.slice(0, idx).trim();
+    let val = line.slice(idx + 1).trim();
+    if (val.startsWith("[") && val.endsWith("]")) {
+      meta[key] = val
+        .slice(1, -1)
+        .split(",")
+        .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+        .filter(Boolean);
+    } else {
+      meta[key] = val.replace(/^["']|["']$/g, "");
+    }
   }
+  return { meta, body: m[2] };
 }
 
-function toMeta(file: string): { slug: string; lang: Lang; format: "md" | "html" } | null {
-  const m = file.match(/^(.+)\.(fa|en)\.(md|html)$/);
-  if (!m) return null;
-  return { slug: m[1], lang: m[2] as Lang, format: m[3] as "md" | "html" };
+function estimateReadingTime(text: string): number {
+  const plain = text.replace(/<[^>]+>/g, " ").replace(/[#*`>\-_[\]()]/g, " ");
+  const words = plain.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
 }
 
-export function listPosts(): PostMeta[] {
-  let files: string[] = [];
-  try {
-    files = fs.readdirSync(BLOG_DIR);
-  } catch {
-    return [];
+export function getAllPosts(): BlogPost[] {
+  const posts: BlogPost[] = [];
+
+  for (const [filePath, raw] of Object.entries(rawFiles)) {
+    const fileName = filePath.split("/").pop() || "";
+    if (fileName.startsWith("_")) continue;
+
+    const match = fileName.match(/^([a-z0-9-]+)\.(fa|en)\.(md|html)$/i);
+    if (!match) continue;
+
+    const [, slug, langRaw, formatRaw] = match;
+    const lang = langRaw.toLowerCase() as Lang;
+    const format = formatRaw.toLowerCase() as "md" | "html";
+
+    if (format === "html") {
+      const metaMatch = raw.match(/^<!--META\s*(\{[\s\S]*?\})\s*-->\r?\n?([\s\S]*)$/);
+      let meta: Record<string, string> = {};
+      let body = raw;
+      if (metaMatch) {
+        try {
+          meta = JSON.parse(metaMatch[1]);
+          body = metaMatch[2];
+        } catch {
+          body = raw;
+        }
+      }
+      const tags = (meta.tags || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      posts.push({
+        slug,
+        lang,
+        format,
+        kind: normalizeKind(meta.kind),
+        title: meta.title || slug,
+        date: meta.date || "",
+        tags,
+        excerpt: meta.excerpt || "",
+        cover: meta.cover || undefined,
+        html: body,
+        rawBody: body,
+        readingTimeMin: estimateReadingTime(body),
+      });
+    } else {
+      const { meta, body } = parseFrontmatter(raw);
+      const tags = Array.isArray(meta.tags)
+        ? meta.tags
+        : typeof meta.tags === "string"
+        ? meta.tags.split(",").map((s) => s.trim()).filter(Boolean)
+        : [];
+      const html = renderMarkdownWithMath(body);
+      posts.push({
+        slug,
+        lang,
+        format,
+        kind: normalizeKind(meta.kind),
+        title: typeof meta.title === "string" ? meta.title : slug,
+        date: typeof meta.date === "string" ? meta.date : "",
+        tags,
+        excerpt: typeof meta.excerpt === "string" ? meta.excerpt : "",
+        cover: typeof meta.cover === "string" && meta.cover ? meta.cover : undefined,
+        html,
+        rawBody: body,
+        readingTimeMin: estimateReadingTime(body),
+      });
+    }
   }
-  const posts: PostMeta[] = [];
-  for (const f of files) {
-    if (f.startsWith("_")) continue;
-    const id = toMeta(f);
-    if (!id) continue;
-    const raw = fs.readFileSync(path.join(BLOG_DIR, f), "utf8");
-    const { meta } = id.format === "md" ? parseFrontmatter(raw) : parseHtmlMeta(raw);
-    posts.push({
-      slug: id.slug,
-      lang: id.lang,
-      format: id.format,
-      title: meta.title || id.slug,
-      tags: meta.tags ? meta.tags.split(",").map((s) => s.trim()).filter(Boolean) : [],
-      excerpt: meta.excerpt,
-      date: meta.date,
-    });
-  }
-  return posts.sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.slug.localeCompare(a.slug));
-}
 
-export function getPost(slug: string, lang: Lang): Post | null {
-  const all = listPosts();
-  const mine = all.filter((p) => p.slug === slug);
-  if (!mine.length) return null;
-  const chosen = mine.find((p) => p.lang === lang) || mine[0];
-  const file = `${chosen.slug}.${chosen.lang}.${chosen.format}`;
-  const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf8");
-  const parsed = chosen.format === "md" ? parseFrontmatter(raw) : parseHtmlMeta(raw);
-  const html = chosen.format === "md" ? (marked.parse(parsed.body) as string) : parsed.body;
-  return { ...chosen, title: parsed.meta.title || chosen.title, tags: parsed.meta.tags ? parsed.meta.tags.split(",").map((s) => s.trim()).filter(Boolean) : chosen.tags, html, langs: mine.map((p) => p.lang) };
-}
-
-export function hasSlug(slug: string): boolean {
-  return listPosts().some((p) => p.slug === slug);
+  return posts.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }

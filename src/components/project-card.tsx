@@ -1,76 +1,102 @@
-"use client";
+import { ExternalLink, GitBranch, Lock, Pencil, Sparkles, Terminal, Trash2 } from "lucide-react";
+import { useApp } from "@/context/app-context";
+import type { Project } from "@/lib/types";
 
-import { useLang, } from "@/components/lang";
-import { IconGitHub, IconGlobe, IconLock, IconArrowPlain } from "@/components/icons";
-import type { Project } from "@/data/projects";
-
-export function OriginChip({ origin }: { origin: "vibe" | "hand" }) {
-  const { t } = useLang();
-  if (origin === "vibe") return <span className="chip chip-vibe">{t.projects.vibe}</span>;
-  return <span className="chip chip-hand">{t.projects.hand}</span>;
-}
-
-export function VisibilityChip({ visibility }: { visibility: "public" | "private" }) {
-  const { t } = useLang();
-  if (visibility === "private")
-    return (
-      <span className="chip chip-priv">
-        <IconLock />
-        {t.projects.private}
-      </span>
-    );
-  return (
-    <span className="chip">
-      <IconGlobe />
-      {t.projects.public}
-    </span>
-  );
-}
-
-export function ProjectCard({ p }: { p: Project }) {
-  const { lang, t } = useLang();
-  const desc = lang === "fa" ? p.desc.fa : p.desc.en;
-  const detail = lang === "fa" ? p.detail.fa : p.detail.en;
-  const catLabel = t.projects.cats[p.category];
+export function ProjectCard({
+  project,
+  onEdit,
+  onDelete,
+}: {
+  project: Project;
+  onEdit?: (p: Project) => void;
+  onDelete?: (slug: string) => void;
+}) {
+  const { lang, t, devToolsActive } = useApp();
+  const p = project;
 
   return (
-    <article className="card card-hover">
-      <div className="pcard-head">
-        <h3 className="pcard-name">{p.name}</h3>
-        <span className="chip chip-cat">{catLabel}</span>
+    <article className="card card-hover project-card">
+      <div className="project-top">
+        <div>
+          <h3 className="card-title" style={{ marginBottom: 4 }}>
+            {p.name}
+          </h3>
+          {p.version && (
+            <span style={{ fontSize: 12, fontFamily: "var(--font-en)", color: "var(--text-faint)" }}>
+              v{p.version}
+            </span>
+          )}
+        </div>
+
+        <div className="project-badges">
+          <span className={`badge ${p.origin === "vibe" ? "badge-accent" : ""}`}>
+            {p.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
+            {p.origin === "vibe" ? t.projectsPage.vibe : t.projectsPage.hand}
+          </span>
+          <span className={`badge ${p.visibility === "public" ? "badge-green" : ""}`}>
+            {p.visibility === "public" ? <GitBranch size={11} /> : <Lock size={11} />}
+            {p.visibility === "public" ? t.projectsPage.pub : t.projectsPage.priv}
+          </span>
+          <span className="badge badge-amber">{p.status}</span>
+        </div>
       </div>
-      <p className="pcard-desc">{desc}</p>
-      <p className="pcard-detail">{detail}</p>
-      <div className="pcard-tags">
+
+      <p className="card-desc" style={{ color: "var(--text)", fontWeight: 500 }}>
+        {p.desc[lang]}
+      </p>
+      <p className="card-desc" style={{ fontSize: 13.5 }}>
+        {p.detail[lang]}
+      </p>
+
+      <div className="tag-row">
         {p.tags.map((tag) => (
           <span key={tag} className="tag">
             {tag}
           </span>
         ))}
       </div>
-      <div className="pcard-foot">
-        <div className="pcard-meta">
-          <span className="status-dot" aria-hidden="true" />
-          <span className="chip-row">
-            <OriginChip origin={p.origin} />
-            <VisibilityChip visibility={p.visibility} />
-          </span>
-        </div>
-        <div className="pcard-links">
-          {p.version ? <span dir="ltr">v{p.version}</span> : null}
-          {p.repoUrl ? (
-            <a className="plink" href={p.repoUrl} target="_blank" rel="noreferrer">
-              <IconGitHub size={14} />
-              {t.projects.repo}
+
+      <div className="project-footer">
+        <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          {p.visibility === "public" && p.repoUrl && (
+            <a href={p.repoUrl} target="_blank" rel="noreferrer" className="text-link">
+              {t.projectsPage.repo}
+              <ExternalLink size={13} />
             </a>
-          ) : null}
-          {p.demoUrl ? (
-            <a className="plink" href={p.demoUrl} target="_blank" rel="noreferrer">
-              <IconArrowPlain size={13} />
-              Demo
+          )}
+          {p.demoUrl && (
+            <a href={p.demoUrl} target="_blank" rel="noreferrer" className="text-link">
+              {t.projectsPage.demo}
+              <ExternalLink size={13} />
             </a>
-          ) : null}
+          )}
+          {p.visibility === "private" && !p.demoUrl && (
+            <span style={{ color: "var(--text-faint)", fontSize: 12.5 }}>
+              {t.projectsPage.priv}
+            </span>
+          )}
         </div>
+
+        {import.meta.env.DEV && devToolsActive && (onEdit || onDelete) && (
+          <div className="dev-action-strip">
+            {onEdit && (
+              <button type="button" className="dev-btn" onClick={() => onEdit(p)}>
+                <Pencil size={12} />
+                {lang === "fa" ? "ویرایش" : "Edit"}
+              </button>
+            )}
+            {onDelete && (
+              <button
+                type="button"
+                className="dev-btn"
+                style={{ color: "var(--danger)", borderColor: "var(--danger)" }}
+                onClick={() => onDelete(p.slug)}
+              >
+                <Trash2 size={12} />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

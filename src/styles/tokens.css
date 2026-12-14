@@ -1,45 +1,169 @@
-/* ─── Design tokens: dark minimal, icy accent, strata motif ─── */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/fonts/InterTight-Variable-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  /* surfaces */
-  --bg: #0b0c0e;
-  --bg-deep: #08090b;
-  --surface-1: #101216;
-  --surface-2: #15181d;
-  --surface-3: #1b1f26;
-  /* lines */
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
-  /* text */
-  --text-1: #e9ecef;
-  --text-2: #a6adb8;
-  --text-3: #67707d;
-  /* accent: icy teal */
-  --accent: #5eead4;
-  --accent-ink: #05231d;
-  --accent-soft: rgba(94, 234, 212, 0.1);
-  --accent-line: rgba(94, 234, 212, 0.38);
-  /* paper (frames) */
-  --paper: #e9e4d8;
-  --paper-2: #efeade;
-  /* geometry */
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 22px;
-  --maxw: 1080px;
-  /* elevation */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.22);
-  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.35);
-  --shadow-frame: 0 16px 38px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
-  /* type */
-  --font-fa: "Vazirmatn", "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-en: "Space Grotesk", "Vazirmatn", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography */
+  --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter Tight", "Vazirmatn", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Shape language: sharp or soft-square. No circles, no pills. */
+  --r-sharp: 0px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.55, 0.06, 0.35, 1);
+
+  /* Layout */
+  --container: 1180px;
+  --header-h: 60px;
 }
 
-html[data-lang="fa"] {
-  --font-body: var(--font-fa);
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Heavy, soft obsidian & graphite neutrals */
+  --bg: #0c0d10;
+  --bg-raise: #13151a;
+  --bg-raise-2: #191c22;
+  --bg-inset: rgba(255, 255, 255, 0.032);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.145);
+
+  /* Cloudy soft-white typography */
+  --text: #eceef2;
+  --text-muted: #9aa0ad;
+  --text-faint: #6c7280;
+
+  /* Dignified neutral slate-silver accent (replaces electric blue) */
+  --blue: #8b95a8;
+  --blue-bright: #c4ccd9;
+  --blue-soft: #9aa3b2;
+  --blue-ink: #0c0d10;
+  --blue-dim: rgba(196, 204, 217, 0.1);
+
+  --ok: #5bc29a;
+  --warn: #d8ae5e;
+  --danger: #d97775;
+
+  --header-bg: rgba(12, 13, 16, 0.78);
+  --footer-bg: #090a0d;
+  --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.58);
+
+  /* Hero atmospheric surface (dark) */
+  --scene-bg: linear-gradient(175deg, #0b0c0f 0%, #111318 48%, #171a21 100%);
+  --scene-glow-1: rgba(212, 220, 232, 0.065);
+  --scene-glow-2: rgba(140, 150, 170, 0.055);
+  --scene-text: #eef0f4;
+  --scene-text-muted: rgba(236, 238, 242, 0.66);
+  --scene-border: rgba(236, 238, 242, 0.14);
+  --scene-border-strong: rgba(236, 238, 242, 0.28);
+  --scene-btn-bg: #eceef2;
+  --scene-btn-ink: #0c0d10;
+  --scene-btn-hover: #ffffff;
+  --scene-vis-top: rgba(205, 212, 224, 0.24);
+  --scene-vis-mid: rgba(130, 139, 156, 0.22);
+  --scene-vis-deep: rgba(45, 50, 62, 0.5);
+  --scene-vis-stroke: rgba(226, 230, 238, 0.55);
+  --scene-vis-wave: rgba(236, 240, 246, 0.85);
+  --scene-vis-wave-dim: rgba(200, 207, 220, 0.36);
 }
-html[data-lang="en"] {
-  --font-body: var(--font-en);
+
+[data-theme="light"] {
+  color-scheme: light;
+  /* Soft cloudy alabaster & warm mist neutrals */
+  --bg: #edeff2;
+  --bg-raise: #f7f8fa;
+  --bg-raise-2: #e4e7ec;
+  --bg-inset: rgba(20, 23, 28, 0.04);
+  --border: rgba(20, 23, 28, 0.1);
+  --border-strong: rgba(20, 23, 28, 0.19);
+
+  /* Deep charcoal ink */
+  --text: #16181d;
+  --text-muted: #505662;
+  --text-faint: #777e8c;
+
+  /* Dignified graphite-slate accent */
+  --blue: #343a46;
+  --blue-bright: #1c2028;
+  --blue-soft: #6c7484;
+  --blue-ink: #f7f8fa;
+  --blue-dim: rgba(34, 39, 48, 0.08);
+
+  --ok: #1b825e;
+  --warn: #a67214;
+  --danger: #b8423f;
+
+  --header-bg: rgba(237, 239, 242, 0.82);
+  --footer-bg: #14161b;
+  --shadow-panel: 0 24px 60px rgba(18, 22, 30, 0.12);
+
+  /* Hero atmospheric surface (light: soft cloudy mist) */
+  --scene-bg: linear-gradient(175deg, #e2e5ea 0%, #eaecef 52%, #f3f4f7 100%);
+  --scene-glow-1: rgba(255, 255, 255, 0.72);
+  --scene-glow-2: rgba(70, 78, 92, 0.07);
+  --scene-text: #16181d;
+  --scene-text-muted: rgba(22, 24, 29, 0.64);
+  --scene-border: rgba(22, 24, 29, 0.14);
+  --scene-border-strong: rgba(22, 24, 29, 0.28);
+  --scene-btn-bg: #1c2028;
+  --scene-btn-ink: #f7f8fa;
+  --scene-btn-hover: #0e1014;
+  --scene-vis-top: rgba(110, 118, 134, 0.22);
+  --scene-vis-mid: rgba(76, 84, 98, 0.22);
+  --scene-vis-deep: rgba(48, 54, 64, 0.34);
+  --scene-vis-stroke: rgba(28, 32, 40, 0.45);
+  --scene-vis-wave: rgba(22, 24, 29, 0.82);
+  --scene-vis-wave-dim: rgba(60, 66, 78, 0.35);
 }

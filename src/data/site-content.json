@@ -1,0 +1,397 @@
+{
+  "site": {
+    "nameFa": "هادی عبدالهی",
+    "nameEn": "Hadi Abdollahi",
+    "handle": "PhysLVR",
+    "siteUrl": "https://physlvr.pages.dev",
+    "github": "https://github.com/PhysLVR",
+    "telegram": "PhysLVR",
+    "bale": "PhysLVR",
+    "rubika": "PhysLVR",
+    "soroush": "PhysLVR",
+    "email": ""
+  },
+  "notifications": [
+    {
+      "id": "notif-v2-redesign",
+      "date": "2026-12-14",
+      "title": {
+        "fa": "نسخهٔ جدید با چیدمان و پالت تازه",
+        "en": "Updated layout & neutral palette"
+      },
+      "body": {
+        "fa": "رنگ‌بندی سایت به طیف خنثی و نرم تغییر کرد و بخش نمونه‌کارها با نمایش اسکرین‌شات‌ها و دل‌نوشته‌ها به‌روزرسانی شد.",
+        "en": "Switched to a softer neutral palette and added project screenshots, portfolio showcase, and personal reflections."
+      },
+      "link": "/projects"
+    }
+  ],
+  "en": {
+    "meta": {
+      "title": "Hadi Abdollahi (PhysLVR) — Physics, Web Tools, Design & Photography",
+      "desc": "Personal site of Hadi Abdollahi (PhysLVR): physics student & teacher, building web tools with AI, minimal UI design, photography, and sketching."
+    },
+    "nav": {
+      "home": "Home",
+      "projects": "Projects",
+      "about": "About",
+      "blog": "Blog",
+      "gallery": "Gallery"
+    },
+    "hero": {
+      "eyebrow": "PHYSICS · CODE · DESIGN · PHOTOGRAPHY",
+      "line1": "Physics, code & design",
+      "fieldsLabel": "WORKING ACROSS",
+      "fields": ["Physics & Teaching", "Web Tools", "Interface Design", "Photo & Sketch"],
+      "headline": "Hadi Abdollahi",
+      "handleLabel": "@PhysLVR",
+      "tagline": "Physics student and teacher; building quiet web tools, designing interfaces, sketching, and taking photos.",
+      "sub": "A single, calm index for my projects, visual works, and occasional notes.",
+      "ctaWork": "View projects",
+      "ctaAbout": "About me",
+      "facts": ["Physics major", "Vibe-coded tools", "FA / EN"]
+    },
+    "focus": {
+      "eyebrow": "PRACTICE",
+      "title": "What takes up my time",
+      "items": [
+        {
+          "i": "01",
+          "t": "Physics & Teaching",
+          "d": "Studying and teaching physics—looking for visual, intuitive ways to explain formulas, wave optics, and experiments."
+        },
+        {
+          "i": "02",
+          "t": "Web Tools (Vibe-coding)",
+          "d": "Directing AI to build lightweight, offline-friendly web apps I actually rely on—from prompt managers to lesson engines."
+        },
+        {
+          "i": "03",
+          "t": "Design, Photo & Sketch",
+          "d": "Minimal interfaces, everyday photography, and pencil/ink drawings on paper when stepping away from screens."
+        }
+      ],
+      "more": "Read full story"
+    },
+    "work": {
+      "eyebrow": "SELECTED WORKS",
+      "title": "Projects & Portfolio",
+      "all": "All works"
+    },
+    "teasers": {
+      "blog": {
+        "eyebrow": "BLOG & REFLECTIONS",
+        "title": "Notes, Essays & Personal Writing",
+        "empty": "Technical notes on physics and tools alongside personal reflections—with room for inline images.",
+        "cta": "Read the blog"
+      },
+      "gallery": {
+        "eyebrow": "GALLERY & SKETCHBOOK",
+        "title": "Photos & Drawings",
+        "empty": "Pencil sketches, ink work, and selected photographs—kept separate from writing, framed in true proportions.",
+        "cta": "Open gallery"
+      }
+    },
+    "contact": {
+      "eyebrow": "CONTACT",
+      "title": "Where to reach me",
+      "note": "Same @PhysLVR handle across GitHub and messengers. Drop a message or open an issue.",
+      "emailLabel": "Email"
+    },
+    "projectsPage": {
+      "eyebrow": "PORTFOLIO & INDEX",
+      "title": "Projects & Works",
+      "lead": "Hover any row for a quick summary, or click to open full details, links, and screenshots.",
+      "cats": { "all": "All", "code": "Code", "design": "Design", "content": "Content" },
+      "vibe": "Vibe-coded",
+      "hand": "Hand-coded",
+      "pub": "Public",
+      "priv": "Private",
+      "repo": "Repository",
+      "demo": "Live demo",
+      "openDetails": "Open project & screenshots",
+      "screenshotsLabel": "Screenshots",
+      "soonEyebrow": "IN PROGRESS",
+      "soonTitle": "Upcoming",
+      "soonEmpty": "Nothing listed here yet."
+    },
+    "aboutPage": {
+      "eyebrow": "ABOUT",
+      "title": "Hadi Abdollahi (PhysLVR)",
+      "lead": "The longer version—how physics, teaching, software tools, and visual work fit together.",
+      "bioTitle": "Background & Approach",
+      "bioParagraphs": [
+        "My main field is physics—both studying it and teaching it. Most of the tools I end up building start from a concrete friction point in the classroom or while organizing study material: wanting a cleaner diagram, an interactive wave simulation, or a faster way to review concepts.",
+        "On the software side, I work primarily through vibe-coding: defining the architecture, visual rhythm, and edge cases myself, then iterating rapidly with AI to ship fast, offline-first web apps without unnecessary bloat.",
+        "I care deeply about calm, tactile interfaces—neutral tones, disciplined spacing, and motion that feels natural rather than flashy. Keeping complexity out of the way lets the actual work breathe.",
+        "Outside of physics and code, I spend time on graphic/UI experiments, everyday photography, and pencil or ink sketching on paper. I don't claim mastery in any single discipline; this site is simply a living workshop where those experiments meet."
+      ],
+      "tlEyebrow": "TIMELINE",
+      "tlTitle": "Recent milestones",
+      "timeline": [
+        {
+          "when": "NOW",
+          "what": "PhysLVR Site v2",
+          "note": "Rebuilt in Vite + React with neutral dark/light themes, project screenshots, notifications, and local in-page editing.",
+          "now": true
+        },
+        {
+          "when": "V1.6.0",
+          "what": "Promptam",
+          "note": "Offline-first prompt manager PWA with fill-in variables, color tags, and quick launch to AI chats."
+        },
+        {
+          "when": "V1.0.1",
+          "what": "Lector Engine",
+          "note": "Interactive learning environment with typed blocks, physics widgets, and spaced-repetition flashcards."
+        },
+        {
+          "when": "ONGOING",
+          "what": "Teaching, Photos & Sketches",
+          "note": "Teaching physics and collecting drawings, design samples, and photographs along the way."
+        }
+      ],
+      "skEyebrow": "TOOLS & SKILLS",
+      "skTitle": "What I work with",
+      "skills": [
+        {
+          "group": "Development",
+          "items": [
+            ["JavaScript / TypeScript", 82],
+            ["React / Svelte / Vite", 78],
+            ["PWA & Offline-first", 84],
+            ["Testing (Vitest, Playwright)", 72]
+          ]
+        },
+        {
+          "group": "Design & Visuals",
+          "items": [
+            ["UI & Minimal Layout", 80],
+            ["Photography", 70],
+            ["Pencil & Ink Sketching", 68],
+            ["FA / EN Typography", 76]
+          ]
+        },
+        {
+          "group": "Physics & Writing",
+          "items": [
+            ["Physics Teaching", 85],
+            ["Prompt Engineering", 88],
+            ["Technical Notes (FA/EN)", 80]
+          ]
+        }
+      ],
+      "note": "Rough self-assessment based on what I actually use day-to-day."
+    },
+    "blogPage": {
+      "eyebrow": "BLOG",
+      "title": "Notes & Reflections",
+      "lead": "Articles on physics and tools, plus personal reflections—with inline images when words aren't enough.",
+      "kinds": { "all": "All", "article": "Articles & Notes", "note": "Reflections", "poem": "Poetry" },
+      "emptyTitle": "No posts yet",
+      "emptyBody": "Nothing published yet. In dev mode you can write articles or reflections directly from here.",
+      "read": "Read",
+      "back": "Back to blog",
+      "onlyIn": "This post is only available in {lang}."
+    },
+    "galleryPage": {
+      "eyebrow": "GALLERY & SKETCHBOOK",
+      "title": "Sketches & Photos",
+      "lead": "A purely visual space for pencil/ink drawings and photographs in their original aspect ratios.",
+      "empty": "No items added yet.",
+      "all": "All",
+      "sketch": "Sketches",
+      "photo": "Photos"
+    },
+    "footer": {
+      "tag": "Personal index of Hadi Abdollahi (PhysLVR) — physics, web tools, design, and photography.",
+      "navT": "PAGES",
+      "linksT": "CHANNELS",
+      "rights": "© {y} Hadi Abdollahi · PhysLVR"
+    }
+  },
+  "fa": {
+    "meta": {
+      "title": "هادی عبدالهی (PhysLVR) — فیزیک، کد، طراحی و عکاسی",
+      "desc": "سایت شخصی هادی عبدالهی (PhysLVR): دانشجو و معلم فیزیک، سازنده ابزارهای وب با وایب‌کدینگ، طراح و عکاس."
+    },
+    "nav": {
+      "home": "خانه",
+      "projects": "نمونه‌کارها",
+      "about": "درباره من",
+      "blog": "بلاگ",
+      "gallery": "گالری"
+    },
+    "hero": {
+      "eyebrow": "فیزیک · کد · طراحی · عکاسی",
+      "line1": "فیزیک، کد و طراحی",
+      "fieldsLabel": "حوزه‌های کاری",
+      "fields": ["فیزیک و تدریس", "ساخت ابزار وب", "طراحی رابط", "عکاسی و اسکچ"],
+      "headline": "هادی عبدالهی",
+      "handleLabel": "@PhysLVR",
+      "tagline": "دانشجو و معلم فیزیکم؛ در کنارش ابزارهای وب می‌سازم، رابط کاربری طراحی می‌کنم و عکاسی و اسکچ انجام می‌دهم.",
+      "sub": "اینجا فهرست آرام و یکپارچهٔ پروژه‌ها، نمونه‌کارها و نوشته‌های من است.",
+      "ctaWork": "دیدن نمونه‌کارها",
+      "ctaAbout": "درباره من",
+      "facts": ["رشتهٔ فیزیک", "وایب‌کدینگ", "دو زبانه FA / EN"]
+    },
+    "focus": {
+      "eyebrow": "مسیر کاری",
+      "title": "حوزه‌هایی که رویشان وقت می‌گذارم",
+      "items": [
+        {
+          "i": "۰۱",
+          "t": "فیزیک و تدریس",
+          "d": "تحصیل و تدریس فیزیک؛ بیشتر دنبال راه‌های شهودی و بصری برای توضیح فرمول‌ها، اپتیک موجی و آزمایش‌ها هستم."
+        },
+        {
+          "i": "۰۲",
+          "t": "ساخت ابزار (وایب‌کدینگ)",
+          "d": "کار با هوش مصنوعی برای ساخت وب‌اپ‌های سبک و آفلاین؛ از مدیریت پرامپت تا موتور درس‌سازی تعاملی."
+        },
+        {
+          "i": "۰۳",
+          "t": "طراحی، عکاسی و اسکچ",
+          "d": "طراحی رابط‌های مینیمال، عکاسی روزمره و طراحی با مداد و خودکار روی کاغذ برای فاصله‌گرفتن از صفحه‌نمایش."
+        }
+      ],
+      "more": "داستان کامل‌تر در درباره من"
+    },
+    "work": {
+      "eyebrow": "گزیدهٔ کارها",
+      "title": "پروژه‌ها و نمونه‌کارها",
+      "all": "همهٔ نمونه‌کارها"
+    },
+    "teasers": {
+      "blog": {
+        "eyebrow": "بلاگ و دل‌نوشته‌ها",
+        "title": "یادداشت‌ها و دل‌نوشته‌ها",
+        "empty": "یادداشت‌های فنی و فیزیکی در کنار دل‌نوشته‌های شخصی — با امکان قرار دادن تصویر در متن.",
+        "cta": "رفتن به بلاگ"
+      },
+      "gallery": {
+        "eyebrow": "گالری و دفترچه",
+        "title": "عکس‌ها و نقاشی‌ها",
+        "empty": "فضای کاملاً بصری برای طراحی‌های مداد و خودکار در کنار عکس‌ها، با نسبت تصویر واقعی خودشان.",
+        "cta": "دیدن گالری"
+      }
+    },
+    "contact": {
+      "eyebrow": "ارتباط",
+      "title": "راه‌های تماس",
+      "note": "در گیت‌هاب و پیام‌رسان‌ها با همین آیدی PhysLVR هستم. اگر کاری داشتید پیام بدهید.",
+      "emailLabel": "ایمیل"
+    },
+    "projectsPage": {
+      "eyebrow": "پورتفولیو و فهرست",
+      "title": "پروژه‌ها و نمونه‌کارها",
+      "lead": "با حرکت موس روی هر ردیف خلاصه را ببینید و با کلیک روی آن، صفحهٔ کامل پروژه و اسکرین‌شات‌ها را باز کنید.",
+      "cats": { "all": "همه", "code": "کد", "design": "طراحی", "content": "محتوا" },
+      "vibe": "وایب‌کد",
+      "hand": "کد دستی",
+      "pub": "عمومی",
+      "priv": "خصوصی",
+      "repo": "مخزن گیت‌هاب",
+      "demo": "نسخهٔ آنلاین",
+      "openDetails": "باز کردن پروژه و اسکرین‌شات‌ها",
+      "screenshotsLabel": "اسکرین‌شات‌ها",
+      "soonEyebrow": "در حال کار",
+      "soonTitle": "پروژه‌های پیش‌رو",
+      "soonEmpty": "فعلاً مورد جدیدی ثبت نشده."
+    },
+    "aboutPage": {
+      "eyebrow": "درباره من",
+      "title": "هادی عبدالهی (PhysLVR)",
+      "lead": "روایت مفصل‌تر از اینکه فیزیک، تدریس، ساخت ابزارهای وب و کارهای بصری چطور کنار هم قرار می‌گیرند.",
+      "bioTitle": "پیشینه و نگاه من",
+      "bioParagraphs": [
+        "رشتهٔ اصلی‌ام فیزیک است؛ هم می‌خوانم و هم تدریس می‌کنم. بیشتر ابزارهایی که می‌سازم از یک نیاز واقعی سر کلاس یا هنگام مطالعه شروع می‌شوند — وقتی دنبال یک نمودار روشن‌تر، شبیه‌سازی موجی تعاملی، یا روش سریع‌تر برای مرور مفاهیم هستم.",
+        "در برنامه‌نویسی بیشتر با وایب‌کدینگ پیش می‌روم: ساختار، منطق رابط کاربری و جزئیات را خودم طراحی می‌کنم و بعد با کمک هوش مصنوعی، وب‌اپ‌های سریع، سبک و آفلاین را بدون شلوغی اضافه می‌سازم.",
+        "به رابط‌های آرام و سنگین علاقه دارم؛ رنگ‌های خنثی، فاصله‌گذاری دقیق و انیمیشن‌هایی که نرم و طبیعی باشند، نه نمایشی. وقتی محیط آرام باشد، خودِ محتوا و کار بهتر دیده می‌شود.",
+        "خارج از فیزیک و کد، سراغ طراحی رابط و گرافیک، عکاسی روزمره و طراحی دستی با مداد و خودکار می‌روم. ادعای استادی در هیچ‌کدام ندارم؛ این سایت فقط کارگاهی است که تمام این تجربه‌ها در آن جمع می‌شوند."
+      ],
+      "tlEyebrow": "مسیر",
+      "tlTitle": "کارهای اخیر",
+      "timeline": [
+        {
+          "when": "الان",
+          "what": "نسخهٔ جدید سایت PhysLVR",
+          "note": "بازطراحی با پالت خنثی، اسکرین‌شات پروژه‌ها، سیستم اعلان و ابزار ویرایش داخلی.",
+          "now": true
+        },
+        {
+          "when": "V1.6.0",
+          "what": "Promptam",
+          "note": "ابزار آفلاین مدیریت پرامپت‌ها با متغیرهای آماده، دسته‌بندی رنگی و ارسال سریع به چت‌بات‌ها."
+        },
+        {
+          "when": "V1.0.1",
+          "what": "Lector Engine",
+          "note": "محیط یادگیری تعاملی با بلاک‌های درسی، آزمایشگاه فیزیک و مرور با فلش‌کارت."
+        },
+        {
+          "when": "همیشگی",
+          "what": "تدریس، عکاسی و اسکچ",
+          "note": "ادامهٔ تدریس فیزیک و جمع‌آوری نمونه‌کارها، عکس‌ها و طراحی‌های جدید."
+        }
+      ],
+      "skEyebrow": "ابزارها و مهارت‌ها",
+      "skTitle": "چیزهایی که با آن‌ها کار می‌کنم",
+      "skills": [
+        {
+          "group": "توسعه وب",
+          "items": [
+            ["JavaScript / TypeScript", 82],
+            ["React / Svelte / Vite", 78],
+            ["PWA و آفلاین", 84],
+            ["تست (Vitest, Playwright)", 72]
+          ]
+        },
+        {
+          "group": "طراحی و تصویر",
+          "items": [
+            ["طراحی رابط ساده", 80],
+            ["عکاسی", 70],
+            ["طراحی با مداد و خودکار", 68],
+            ["تایپوگرافی فارسی و انگلیسی", 76]
+          ]
+        },
+        {
+          "group": "فیزیک و محتوا",
+          "items": [
+            ["تدریس فیزیک", 85],
+            ["پرامپت‌نویسی", 88],
+            ["نگارش فنی (FA/EN)", 80]
+          ]
+        }
+      ],
+      "note": "این اعداد فقط یک برآورد تقریبی از میزان کار روزمرهٔ من با هر ابزار است."
+    },
+    "blogPage": {
+      "eyebrow": "بلاگ",
+      "title": "نوشته‌ها و دل‌نوشته‌ها",
+      "lead": "یادداشت‌هایی دربارهٔ فیزیک و ابزارها، در کنار دل‌نوشته‌های شخصی — با امکان قرار دادن تصویر داخل متن.",
+      "kinds": { "all": "همه", "article": "مقاله و یادداشت", "note": "دل‌نوشته", "poem": "شعر" },
+      "emptyTitle": "هنوز پستی منتشر نشده",
+      "emptyBody": "در حالت توسعه (dev) می‌توانید مستقیم از همین‌جا مقاله یا دل‌نوشته اضافه کنید.",
+      "read": "خواندن",
+      "back": "بازگشت به بلاگ",
+      "onlyIn": "این نوشته فقط به زبان {lang} موجود است."
+    },
+    "galleryPage": {
+      "eyebrow": "گالری و دفترچه",
+      "title": "نقاشی‌ها و عکس‌ها",
+      "lead": "فضایی کاملاً بصری برای طراحی‌های دستی و عکس‌ها با نسبت تصویر واقعی خودشان.",
+      "empty": "هنوز تصویری اضافه نشده است.",
+      "all": "همه",
+      "sketch": "نقاشی",
+      "photo": "عکاسی"
+    },
+    "footer": {
+      "tag": "سایت شخصی هادی عبدالهی (PhysLVR) — فیزیک، ابزارهای وب، طراحی و عکاسی.",
+      "navT": "بخش‌ها",
+      "linksT": "شبکه‌ها",
+      "rights": "© {y} هادی عبدالهی · PhysLVR"
+    }
+  }
+}

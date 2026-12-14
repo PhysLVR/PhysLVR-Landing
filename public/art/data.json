@@ -1,3 +1,38 @@
-{
-  "pieces": []
-}
+[
+  {
+    "id": "sample-stairs-sketch",
+    "src": "/art/sample-stairs-sketch.jpg",
+    "ratio": "auto",
+    "kind": "sketch",
+    "title": "پلکان و سایه",
+    "medium": "مداد گرافیتی روی کاغذ بافت‌دار",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "sample-wall-light",
+    "src": "/art/sample-wall-light.jpg",
+    "ratio": "auto",
+    "kind": "photo",
+    "title": "نورِ عصر روی دیوار",
+    "medium": "50mm · مونوکروم",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "sample-prism-desk",
+    "src": "/art/sample-prism-desk.jpg",
+    "ratio": "auto",
+    "kind": "photo",
+    "title": "منشور روی میز",
+    "medium": "اپتیک · نور طبیعی",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "sample-misty-horizon",
+    "src": "/art/sample-misty-horizon.jpg",
+    "ratio": "auto",
+    "kind": "photo",
+    "title": "خطِ مه‌آلود کوهستان",
+    "medium": "16:9 · عکاسی منظره",
+    "date": "2026-12-04"
+  }
+]

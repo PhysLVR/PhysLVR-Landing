@@ -1,73 +1,78 @@
-"use client";
+import { Link } from "react-router-dom";
+import { useApp } from "@/context/app-context";
+import { BrandMark } from "@/components/brand-mark";
 
-import Link from "next/link";
-import { useLang } from "@/components/lang";
-import { Monogram, IconGitHub, IconTelegram } from "@/components/icons";
-import { site } from "@/data/site";
-import { tpl } from "@/lib/dict";
+export function Footer() {
+  const { lang, t, content } = useApp();
+  const year = new Date().getFullYear();
+  const s = content.site;
 
-export function SiteFooter() {
-  const { lang, t } = useLang();
-
-  const links = [
-    { href: "/", label: t.nav.home },
-    { href: "/projects/", label: t.nav.projects },
-    { href: "/about/", label: t.nav.about },
-    { href: "/blog/", label: t.nav.blog },
-    { href: "/sketchbook/", label: t.nav.sketch },
+  const pages = [
+    { to: "/", label: t.nav.home },
+    { to: "/projects", label: t.nav.projects },
+    { to: "/about", label: t.nav.about },
+    { to: "/blog", label: t.nav.blog },
+    { to: "/sketchbook", label: t.nav.gallery },
   ];
 
+  const channels = [
+    s.github ? { label: "GitHub", href: s.github } : null,
+    s.telegram ? { label: "Telegram", href: `https://t.me/${s.telegram}` } : null,
+    s.bale ? { label: "Bale", href: `https://ble.ir/${s.bale}` } : null,
+    s.rubika ? { label: "Rubika", href: `https://rubika.ir/${s.rubika}` } : null,
+    s.soroush ? { label: "Soroush+", href: `https://splus.ir/${s.soroush}` } : null,
+    s.email ? { label: s.email, href: `mailto:${s.email}` } : null,
+  ].filter(Boolean) as { label: string; href: string }[];
+
   return (
-    <footer className="ftr">
+    <footer className="site-footer">
       <div className="wrap">
-        <div className="ftr-grid">
+        <div className="footer-grid">
           <div>
-            <div className="ftr-brand">
-              <Monogram size={26} />
-              <span>{site.handle}</span>
+            <div className="footer-brandline">
+              <BrandMark size={24} />
+              <span>{lang === "fa" ? s.nameFa : s.nameEn}</span>
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.68em",
+                  color: "rgba(232,236,245,0.62)",
+                  direction: "ltr",
+                  unicodeBidi: "isolate",
+                }}
+              >
+                @{s.handle}
+              </span>
             </div>
-            <p className="ftr-tag">{t.footer.tag}</p>
+            <p className="footer-tagline">{t.footer.tag}</p>
           </div>
-          <div>
-            <div className="ftr-col-t">{t.footer.navT}</div>
-            <div className="ftr-links">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href}>
-                  {l.label}
+
+          <div className="footer-col">
+            <div className="footer-col-title">{t.footer.navT}</div>
+            <div className="footer-links">
+              {pages.map((p) => (
+                <Link key={p.to} to={p.to}>
+                  {p.label}
                 </Link>
               ))}
             </div>
           </div>
-          <div>
-            <div className="ftr-col-t">{t.footer.linksT}</div>
-            <div className="ftr-social">
-              <a className="soc" href={site.github} target="_blank" rel="noreferrer" aria-label={`GitHub — ${site.handle}`}>
-                <IconGitHub />
-              </a>
-              {site.telegram ? (
-                <a
-                  className="soc"
-                  href={`https://t.me/${site.telegram}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Telegram — ${site.telegram}`}
-                >
-                  <IconTelegram />
+
+          <div className="footer-col">
+            <div className="footer-col-title">{t.footer.linksT}</div>
+            <div className="footer-links">
+              {channels.map((c) => (
+                <a key={c.label} href={c.href} target="_blank" rel="noreferrer">
+                  {c.label}
                 </a>
-              ) : null}
+              ))}
             </div>
           </div>
         </div>
-        <div className="ftr-bottom">
-          <span>{tpl(t.footer.rights, { y: site.year })}</span>
-          <span className="ftr-made">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-              <rect x="1" y="2" width="12" height="2" rx="1" fill="currentColor" opacity="0.9" />
-              <rect x="1" y="6" width="8" height="2" rx="1" fill="#5eead4" />
-              <rect x="1" y="10" width="5" height="2" rx="1" fill="currentColor" opacity="0.4" />
-            </svg>
-            {t.footer.made}
-          </span>
+
+        <div className="footer-bottom">
+          <span>{t.footer.rights.replace("{y}", String(year))}</span>
+          <span>Vite · React · {lang === "fa" ? "طراحی مینیمال" : "minimal design"}</span>
         </div>
       </div>
     </footer>
