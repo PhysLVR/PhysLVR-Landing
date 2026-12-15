@@ -72,7 +72,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>{t.footer.rights.replace("{y}", String(year))}</span>
-          <span>Vite · React · {lang === "fa" ? "طراحی مینیمال" : "minimal design"}</span>
+          <span>{lang === "fa" ? "فیزیک · کد · تصویر" : "Physics · Code · Visuals"}</span>
         </div>
       </div>
     </footer>
