@@ -68,6 +68,14 @@
   /* Layout */
   --container: 1180px;
   --header-h: 60px;
+
+  /* Custom theme-aware cursors (default dark fallback) */
+  --cursor-default: image-set(url("../assets/cursors/default-dark@1x.png") 1x, url("../assets/cursors/default-dark@2x.png") 2x, url("../assets/cursors/default-dark@3x.png") 3x) 5 3, default;
+  --cursor-pointer: image-set(url("../assets/cursors/pointer-dark@1x.png") 1x, url("../assets/cursors/pointer-dark@2x.png") 2x, url("../assets/cursors/pointer-dark@3x.png") 3x) 5 3, pointer;
+  --cursor-text: image-set(url("../assets/cursors/text-dark@1x.png") 1x, url("../assets/cursors/text-dark@2x.png") 2x, url("../assets/cursors/text-dark@3x.png") 3x) 12 12, text;
+  --cursor-zoom-in: image-set(url("../assets/cursors/zoom-in-dark@1x.png") 1x, url("../assets/cursors/zoom-in-dark@2x.png") 2x, url("../assets/cursors/zoom-in-dark@3x.png") 3x) 10 10, zoom-in;
+  --cursor-grab: image-set(url("../assets/cursors/grab-dark@1x.png") 1x, url("../assets/cursors/grab-dark@2x.png") 2x, url("../assets/cursors/grab-dark@3x.png") 3x) 12 12, grab;
+  --cursor-grabbing: image-set(url("../assets/cursors/grabbing-dark@1x.png") 1x, url("../assets/cursors/grabbing-dark@2x.png") 2x, url("../assets/cursors/grabbing-dark@3x.png") 3x) 12 12, grabbing;
 }
 
 [data-theme="dark"] {
@@ -117,6 +125,13 @@
   --scene-vis-stroke: rgba(226, 230, 238, 0.55);
   --scene-vis-wave: rgba(236, 240, 246, 0.85);
   --scene-vis-wave-dim: rgba(200, 207, 220, 0.36);
+
+  --cursor-default: image-set(url("../assets/cursors/default-dark@1x.png") 1x, url("../assets/cursors/default-dark@2x.png") 2x, url("../assets/cursors/default-dark@3x.png") 3x) 5 3, default;
+  --cursor-pointer: image-set(url("../assets/cursors/pointer-dark@1x.png") 1x, url("../assets/cursors/pointer-dark@2x.png") 2x, url("../assets/cursors/pointer-dark@3x.png") 3x) 5 3, pointer;
+  --cursor-text: image-set(url("../assets/cursors/text-dark@1x.png") 1x, url("../assets/cursors/text-dark@2x.png") 2x, url("../assets/cursors/text-dark@3x.png") 3x) 12 12, text;
+  --cursor-zoom-in: image-set(url("../assets/cursors/zoom-in-dark@1x.png") 1x, url("../assets/cursors/zoom-in-dark@2x.png") 2x, url("../assets/cursors/zoom-in-dark@3x.png") 3x) 10 10, zoom-in;
+  --cursor-grab: image-set(url("../assets/cursors/grab-dark@1x.png") 1x, url("../assets/cursors/grab-dark@2x.png") 2x, url("../assets/cursors/grab-dark@3x.png") 3x) 12 12, grab;
+  --cursor-grabbing: image-set(url("../assets/cursors/grabbing-dark@1x.png") 1x, url("../assets/cursors/grabbing-dark@2x.png") 2x, url("../assets/cursors/grabbing-dark@3x.png") 3x) 12 12, grabbing;
 }
 
 [data-theme="light"] {
@@ -166,4 +181,11 @@
   --scene-vis-stroke: rgba(28, 32, 40, 0.45);
   --scene-vis-wave: rgba(22, 24, 29, 0.82);
   --scene-vis-wave-dim: rgba(60, 66, 78, 0.35);
+
+  --cursor-default: image-set(url("../assets/cursors/default-light@1x.png") 1x, url("../assets/cursors/default-light@2x.png") 2x, url("../assets/cursors/default-light@3x.png") 3x) 5 3, default;
+  --cursor-pointer: image-set(url("../assets/cursors/pointer-light@1x.png") 1x, url("../assets/cursors/pointer-light@2x.png") 2x, url("../assets/cursors/pointer-light@3x.png") 3x) 5 3, pointer;
+  --cursor-text: image-set(url("../assets/cursors/text-light@1x.png") 1x, url("../assets/cursors/text-light@2x.png") 2x, url("../assets/cursors/text-light@3x.png") 3x) 12 12, text;
+  --cursor-zoom-in: image-set(url("../assets/cursors/zoom-in-light@1x.png") 1x, url("../assets/cursors/zoom-in-light@2x.png") 2x, url("../assets/cursors/zoom-in-light@3x.png") 3x) 10 10, zoom-in;
+  --cursor-grab: image-set(url("../assets/cursors/grab-light@1x.png") 1x, url("../assets/cursors/grab-light@2x.png") 2x, url("../assets/cursors/grab-light@3x.png") 3x) 12 12, grab;
+  --cursor-grabbing: image-set(url("../assets/cursors/grabbing-light@1x.png") 1x, url("../assets/cursors/grabbing-light@2x.png") 2x, url("../assets/cursors/grabbing-light@3x.png") 3x) 12 12, grabbing;
 }

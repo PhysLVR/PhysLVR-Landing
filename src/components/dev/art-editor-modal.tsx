@@ -99,7 +99,7 @@ export function ArtEditorModal({
               borderRadius: "var(--radius-md)",
               padding: 20,
               textAlign: "center",
-              cursor: "pointer",
+              cursor: "var(--cursor-pointer)",
               background: "var(--bg-subtle)",
             }}
           >
