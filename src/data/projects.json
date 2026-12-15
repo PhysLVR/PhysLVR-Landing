@@ -19,6 +19,13 @@
         "KaTeX",
         "Mermaid"
       ],
+      "screenshots": [
+        "/uploads/1797340119883-screenshot-2026-12-15-163712.png",
+        "/uploads/1797340119904-screenshot-2026-12-15-163643.png",
+        "/uploads/1797340119924-screenshot-2026-12-15-163638.png",
+        "/uploads/1797340119947-screenshot-2026-12-15-163613.png",
+        "/uploads/1797340119984-screenshot-2026-12-15-163552.png"
+      ],
       "desc": {
         "fa": "محیط یادگیری تعاملی شامل موتور درس‌سازی و پک‌های آموزشی.",
         "en": "An interactive learning environment: engine + course packs."
