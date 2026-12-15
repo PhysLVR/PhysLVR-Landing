@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
+import sharp from "sharp";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -112,6 +113,9 @@ function buildPageHtml({ routePath, title, desc, image, jsonLd, seoBodyHtml }) {
     `<meta property="og:site_name" content="${esc(`${s.handle} — ${s.nameEn}`)}" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
     image ? `<meta property="og:image" content="${esc(image)}" />` : "",
+    image ? `<meta property="og:image:type" content="image/jpeg" />` : "",
+    image ? `<meta property="og:image:width" content="1200" />` : "",
+    image ? `<meta property="og:image:height" content="630" />` : "",
     image ? `<meta name="twitter:image" content="${esc(image)}" />` : "",
   ]
     .filter(Boolean)
@@ -214,16 +218,30 @@ for (const p of posts) {
   );
 }
 
-// 2b. Individual project pages for rich share previews
+// 2b. Individual project pages for rich share previews (with 1200x630 JPEG OG image for Telegram/social)
+const ogDir = path.join(distDir, "og");
 const projectSlugs = [];
 for (const p of projectsData.projects || []) {
   if (!p.slug) continue;
   projectSlugs.push(p.slug);
   const routePath = `/projects/${p.slug}`;
   const firstShot = Array.isArray(p.screenshots) && p.screenshots[0] ? p.screenshots[0] : null;
-  const ogImage = firstShot ? `${siteUrl}${basePath}${firstShot.startsWith("/") ? firstShot : `/${firstShot}`}` : undefined;
-  const previewTitle = `${p.name} — ${s.nameEn} (@${s.handle})`;
-  const previewDesc = `${p.desc?.fa || p.desc?.en || ""} — ${s.nameEn} (@${s.handle})`;
+  let ogImage;
+  if (firstShot) {
+    const relShot = firstShot.replace(/^\/+/, "");
+    const srcPath = path.join(distDir, relShot);
+    if (fs.existsSync(srcPath)) {
+      fs.mkdirSync(ogDir, { recursive: true });
+      const outFile = `${p.slug}.jpg`;
+      await sharp(srcPath)
+        .resize(1200, 630, { fit: "contain", background: { r: 12, g: 13, b: 16, alpha: 1 } })
+        .jpeg({ quality: 86, mozjpeg: true })
+        .toFile(path.join(ogDir, outFile));
+      ogImage = `${siteUrl}/og/${outFile}`;
+    }
+  }
+  const previewTitle = p.name;
+  const previewDesc = p.desc?.fa || p.desc?.en || "";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -237,7 +255,7 @@ for (const p of projectsData.projects || []) {
     routePath,
     buildPageHtml({
       routePath,
-      title: previewTitle,
+      title: `${previewTitle} — ${s.nameEn} (@${s.handle})`,
       desc: previewDesc,
       image: ogImage,
       jsonLd,

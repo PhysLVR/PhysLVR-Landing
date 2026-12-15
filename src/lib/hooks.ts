@@ -26,19 +26,9 @@ export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return;
     const body = document.body;
-    const scrollY = window.scrollY;
     body.classList.add("scroll-locked");
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.insetInline = "0";
-    body.style.width = "100%";
     return () => {
       body.classList.remove("scroll-locked");
-      body.style.position = "";
-      body.style.top = "";
-      body.style.insetInline = "";
-      body.style.width = "";
-      window.scrollTo({ top: scrollY, behavior: "instant" as ScrollBehavior });
     };
   }, [active]);
 }
