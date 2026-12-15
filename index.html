@@ -36,9 +36,243 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      :root {
+        --sk-bg: #0c0d10;
+        --sk-surface: rgba(255, 255, 255, 0.04);
+        --sk-surface-strong: rgba(255, 255, 255, 0.085);
+        --sk-shimmer: rgba(255, 255, 255, 0.07);
+        --sk-border: rgba(255, 255, 255, 0.075);
+        --sk-hero-bg: linear-gradient(175deg, #0b0c0f 0%, #111318 48%, #171a21 100%);
+      }
+      html[data-theme="light"] {
+        --sk-bg: #edeff2;
+        --sk-surface: rgba(20, 23, 28, 0.045);
+        --sk-surface-strong: rgba(20, 23, 28, 0.09);
+        --sk-shimmer: rgba(255, 255, 255, 0.55);
+        --sk-border: rgba(20, 23, 28, 0.1);
+        --sk-hero-bg: linear-gradient(175deg, #e2e5ea 0%, #eaecef 52%, #f3f4f7 100%);
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--sk-bg);
+        min-height: 100%;
+      }
+      .boot-seo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .boot-sk {
+        min-height: 100vh;
+        background: var(--sk-bg);
+        overflow: hidden;
+      }
+      .boot-sk-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 clamp(18px, 4vw, 40px);
+        box-sizing: border-box;
+      }
+      .boot-sk-header {
+        height: 60px;
+        border-bottom: 1px solid var(--sk-border);
+        display: flex;
+        align-items: center;
+      }
+      .boot-sk-header-in {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .boot-sk-nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .boot-sk-hero {
+        background: var(--sk-hero-bg);
+        border-bottom: 1px solid var(--sk-border);
+        padding: clamp(48px, 8vw, 96px) 0 clamp(32px, 5vw, 56px);
+      }
+      .boot-sk-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+        gap: clamp(28px, 5vw, 64px);
+        align-items: center;
+      }
+      .boot-sk-badges {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .boot-sk-ctas {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .boot-sk-vis {
+        aspect-ratio: 1 / 0.92;
+        border: 1px solid var(--sk-border);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .boot-sk-diamond {
+        width: 44%;
+        height: 44%;
+        border: 1px solid var(--sk-surface-strong);
+        transform: rotate(45deg) skew(-10deg, -10deg);
+        background: var(--sk-surface);
+      }
+      .boot-sk-fields {
+        margin-top: clamp(36px, 6vw, 64px);
+        padding-top: 20px;
+        border-top: 1px solid var(--sk-border);
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .boot-sk-sec {
+        padding: clamp(48px, 7vw, 84px) 0;
+      }
+      .boot-sk-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 0;
+        border-top: 1px solid var(--sk-border);
+      }
+      .boot-sk-row:last-child {
+        border-bottom: 1px solid var(--sk-border);
+      }
+      .boot-sk-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--sk-border);
+        margin-top: 28px;
+      }
+      .boot-sk-col {
+        padding: 28px 24px;
+        border-inline-start: 1px solid var(--sk-border);
+      }
+      .boot-sk-col:first-child {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+      }
+      .sk-b {
+        position: relative;
+        overflow: hidden;
+        background: var(--sk-surface);
+        border-radius: 2px;
+      }
+      .sk-b.strong {
+        background: var(--sk-surface-strong);
+      }
+      .sk-b::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, var(--sk-shimmer), transparent);
+        animation: boot-shimmer 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes boot-shimmer {
+        100% { transform: translateX(100%); }
+      }
+      @media (max-width: 900px) {
+        .boot-sk-hero-grid { grid-template-columns: 1fr; }
+        .boot-sk-vis { max-width: 320px; width: 100%; }
+        .boot-sk-cols { grid-template-columns: 1fr; }
+        .boot-sk-col { border-inline-start: 0; border-top: 1px solid var(--sk-border); padding: 22px 0; }
+        .boot-sk-col:first-child { border-top: 0; }
+        .boot-sk-nav-hide { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sk-b::after { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-sk" aria-hidden="true">
+        <header class="boot-sk-header">
+          <div class="boot-sk-wrap boot-sk-header-in">
+            <div class="sk-b strong" style="width:112px;height:18px;"></div>
+            <div class="boot-sk-nav boot-sk-nav-hide">
+              <div class="sk-b" style="width:58px;height:12px;"></div>
+              <div class="sk-b" style="width:68px;height:12px;"></div>
+              <div class="sk-b" style="width:52px;height:12px;"></div>
+              <div class="sk-b" style="width:56px;height:12px;"></div>
+            </div>
+            <div class="boot-sk-nav">
+              <div class="sk-b" style="width:30px;height:28px;border-radius:4px;"></div>
+              <div class="sk-b" style="width:30px;height:28px;border-radius:4px;"></div>
+            </div>
+          </div>
+        </header>
+        <section class="boot-sk-hero">
+          <div class="boot-sk-wrap">
+            <div class="boot-sk-hero-grid">
+              <div>
+                <div class="boot-sk-badges">
+                  <div class="sk-b" style="width:86px;height:22px;"></div>
+                  <div class="sk-b" style="width:110px;height:22px;"></div>
+                </div>
+                <div class="sk-b" style="width:52%;height:34px;margin-bottom:12px;"></div>
+                <div class="sk-b strong" style="width:82%;height:44px;margin-bottom:20px;"></div>
+                <div class="sk-b" style="width:92%;height:14px;margin-bottom:10px;"></div>
+                <div class="sk-b" style="width:74%;height:14px;"></div>
+                <div class="boot-sk-ctas">
+                  <div class="sk-b strong" style="width:128px;height:40px;border-radius:4px;"></div>
+                  <div class="sk-b" style="width:108px;height:40px;border-radius:4px;"></div>
+                </div>
+              </div>
+              <div class="boot-sk-vis">
+                <div class="boot-sk-diamond"></div>
+              </div>
+            </div>
+            <div class="boot-sk-fields">
+              <div class="sk-b" style="width:64px;height:11px;"></div>
+              <div class="sk-b" style="width:110px;height:13px;"></div>
+              <div class="sk-b" style="width:130px;height:13px;"></div>
+              <div class="sk-b" style="width:100px;height:13px;"></div>
+            </div>
+          </div>
+        </section>
+        <section class="boot-sk-sec">
+          <div class="boot-sk-wrap">
+            <div class="sk-b" style="width:72px;height:11px;margin-bottom:12px;"></div>
+            <div class="sk-b strong" style="width:210px;height:26px;margin-bottom:28px;"></div>
+            <div>
+              <div class="boot-sk-row">
+                <div class="sk-b strong" style="width:42%;height:18px;"></div>
+                <div class="sk-b" style="width:84px;height:14px;"></div>
+              </div>
+              <div class="boot-sk-row">
+                <div class="sk-b strong" style="width:36%;height:18px;"></div>
+                <div class="sk-b" style="width:72px;height:14px;"></div>
+              </div>
+              <div class="boot-sk-row">
+                <div class="sk-b strong" style="width:48%;height:18px;"></div>
+                <div class="sk-b" style="width:90px;height:14px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

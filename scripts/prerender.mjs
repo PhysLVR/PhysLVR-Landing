@@ -110,7 +110,10 @@ function buildPageHtml({ routePath, title, desc, jsonLd, seoBodyHtml }) {
 
   const ldScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
   html = html.replace("</head>", `  ${ldScript}\n  </head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${seoBodyHtml}</div>`);
+  html = html.replace(
+    '<div id="root">',
+    `<div id="root">\n      <div class="boot-seo">${seoBodyHtml}</div>`
+  );
 
   return html;
 }

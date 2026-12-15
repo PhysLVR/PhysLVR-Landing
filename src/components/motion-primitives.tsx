@@ -119,7 +119,6 @@ export function MorphingIdentity({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onClick={() => setShowSecondary((v) => !v)}
-      title={showSecondary ? primary : secondary}
     >
       <span className="morph-id-sizer" aria-hidden="true">
         {primary}
