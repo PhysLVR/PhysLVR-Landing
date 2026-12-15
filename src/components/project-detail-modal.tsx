@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, GitBranch, Lock, Maximize2, Sparkles, Terminal, X } from "lucide-react";
+import { Check, ExternalLink, GitBranch, Lock, Maximize2, Share2, Sparkles, Terminal, X } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { useScrollLock } from "@/lib/hooks";
 import { EASE_EXPO } from "@/components/motion-primitives";
@@ -22,9 +22,10 @@ export function ProjectDetailModal({
   project: Project | null;
   onClose: () => void;
 }) {
-  const { lang, t } = useApp();
+  const { lang, t, content } = useApp();
   const [activeShot, setActiveShot] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const backdropMouseDown = useRef(false);
 
   useScrollLock(Boolean(project));
@@ -32,7 +33,33 @@ export function ProjectDetailModal({
   useEffect(() => {
     setActiveShot(0);
     setGalleryOpen(false);
+    setCopied(false);
   }, [project?.slug]);
+
+  async function handleShare() {
+    if (!project) return;
+    const shareUrl = `${window.location.origin}${withBase(`/projects/${project.slug}`)}`;
+    const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: `${project.name} — ${content.site.handle}`,
+          text: `${project.desc[lang]} — ${content.site.nameEn} (@${content.site.handle})`,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  }
 
   useEffect(() => {
     if (!project || galleryOpen) return;
@@ -182,7 +209,7 @@ export function ProjectDetailModal({
             </div>
 
             <div className="project-detail-foot">
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {project.visibility === "public" && project.repoUrl && (
                   <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn-sm">
                     <span>{t.projectsPage.repo}</span>
@@ -195,6 +222,23 @@ export function ProjectDetailModal({
                     <ExternalLink size={13} />
                   </a>
                 )}
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => void handleShare()}
+                  aria-label={lang === "fa" ? "اشتراک‌گذاری لینک پروژه" : "Share project link"}
+                >
+                  {copied ? <Check size={13} /> : <Share2 size={13} />}
+                  <span>
+                    {copied
+                      ? lang === "fa"
+                        ? "کپی شد"
+                        : "Copied"
+                      : lang === "fa"
+                      ? "اشتراک‌گذاری"
+                      : "Share"}
+                  </span>
+                </button>
               </div>
               <button type="button" className="btn btn-sm" onClick={onClose}>
                 {lang === "fa" ? "بستن" : "Close"}

@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { usePageSeo } from "@/lib/seo";
@@ -18,14 +19,23 @@ const ProjectEditorModal = import.meta.env.DEV
 
 export function ProjectsPage() {
   const { lang, t, content, projectsData, setProjectsData, devToolsActive } = useApp();
+  const { slug } = useParams<{ slug?: string }>();
+  const navigate = useNavigate();
   const [cat, setCat] = useState<"all" | Category>("all");
   const [editing, setEditing] = useState<Project | null | undefined>(undefined);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const selectedProject = slug
+    ? projectsData.projects.find((p) => p.slug === slug) || null
+    : null;
+
+  const siteOwner = lang === "fa" ? content.site.nameFa : content.site.nameEn;
 
   usePageSeo(
-    `${t.projectsPage.title} — ${lang === "fa" ? content.site.nameFa : content.site.nameEn}`,
-    t.projectsPage.lead,
-    "/projects",
+    selectedProject
+      ? `${selectedProject.name} — ${siteOwner} (@${content.site.handle})`
+      : `${t.projectsPage.title} — ${siteOwner}`,
+    selectedProject ? selectedProject.desc[lang] : t.projectsPage.lead,
+    selectedProject ? `/projects/${selectedProject.slug}` : "/projects",
     content.site.siteUrl
   );
 
@@ -90,7 +100,7 @@ export function ProjectsPage() {
                 <ProjectRow
                   project={p}
                   index={idx}
-                  onOpen={(proj) => setSelectedProject(proj)}
+                  onOpen={(proj) => navigate(`/projects/${proj.slug}`)}
                   onEdit={(proj) => setEditing(proj)}
                   onDelete={handleDelete}
                 />
@@ -122,7 +132,7 @@ export function ProjectsPage() {
         </section>
       )}
 
-      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectDetailModal project={selectedProject} onClose={() => navigate("/projects")} />
 
       {import.meta.env.DEV && editing !== undefined && ProjectEditorModal && (
         <Suspense fallback={null}>

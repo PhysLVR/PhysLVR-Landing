@@ -21,19 +21,22 @@ const DevFloatingBar = import.meta.env.DEV
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const routeKey = pathname.startsWith("/projects") ? "/projects" : pathname;
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [routeKey]);
   return null;
 }
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const routeKey = location.pathname.startsWith("/projects") ? "/projects" : location.pathname;
   return (
     <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+      <Routes location={location} key={routeKey}>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectsPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<PostPage />} />

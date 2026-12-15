@@ -86,7 +86,7 @@ const personJsonLd = {
   ].filter(Boolean),
 };
 
-function buildPageHtml({ routePath, title, desc, jsonLd, seoBodyHtml }) {
+function buildPageHtml({ routePath, title, desc, image, jsonLd, seoBodyHtml }) {
   const canonical = `${siteUrl}${routePath === "/" ? "/" : `${routePath}/`}`;
   let html = baseTemplate;
 
@@ -108,8 +108,17 @@ function buildPageHtml({ routePath, title, desc, jsonLd, seoBodyHtml }) {
     `<meta property="og:description" content="${esc(desc)}" />`
   );
 
+  const extraMeta = [
+    `<meta property="og:site_name" content="${esc(`${s.handle} — ${s.nameEn}`)}" />`,
+    `<meta property="og:url" content="${esc(canonical)}" />`,
+    image ? `<meta property="og:image" content="${esc(image)}" />` : "",
+    image ? `<meta name="twitter:image" content="${esc(image)}" />` : "",
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+
   const ldScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
-  html = html.replace("</head>", `  ${ldScript}\n  </head>`);
+  html = html.replace("</head>", `  ${extraMeta}\n  ${ldScript}\n  </head>`);
   html = html.replace(
     '<div id="root">',
     `<div id="root">\n      <div class="boot-seo">${seoBodyHtml}</div>`
@@ -205,6 +214,38 @@ for (const p of posts) {
   );
 }
 
+// 2b. Individual project pages for rich share previews
+const projectSlugs = [];
+for (const p of projectsData.projects || []) {
+  if (!p.slug) continue;
+  projectSlugs.push(p.slug);
+  const routePath = `/projects/${p.slug}`;
+  const firstShot = Array.isArray(p.screenshots) && p.screenshots[0] ? p.screenshots[0] : null;
+  const ogImage = firstShot ? `${siteUrl}${basePath}${firstShot.startsWith("/") ? firstShot : `/${firstShot}`}` : undefined;
+  const previewTitle = `${p.name} — ${s.nameEn} (@${s.handle})`;
+  const previewDesc = `${p.desc?.fa || p.desc?.en || ""} — ${s.nameEn} (@${s.handle})`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.name,
+    description: p.desc?.en || p.desc?.fa || "",
+    url: `${siteUrl}${routePath}/`,
+    image: ogImage,
+    author: { "@type": "Person", name: s.nameEn, alternateName: [s.nameFa, s.handle] },
+  };
+  writeRoute(
+    routePath,
+    buildPageHtml({
+      routePath,
+      title: previewTitle,
+      desc: previewDesc,
+      image: ogImage,
+      jsonLd,
+      seoBodyHtml: `<main><h1>${esc(p.name)}</h1><p>${esc(p.desc?.fa || "")}</p><p>${esc(p.desc?.en || "")}</p><p>${esc(p.detail?.fa || "")}</p></main>`,
+    })
+  );
+}
+
 // 3. Sitemap.xml & robots.txt & 404.html
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -213,6 +254,7 @@ const urls = [
   `${siteUrl}/about/`,
   `${siteUrl}/blog/`,
   `${siteUrl}/sketchbook/`,
+  ...projectSlugs.map((slug) => `${siteUrl}/projects/${slug}/`),
   ...Array.from(seenPostSlugs).map((slug) => `${siteUrl}/blog/${slug}/`),
 ];
 
