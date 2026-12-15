@@ -242,20 +242,38 @@ function wrapTextLines(text, maxChars = 48, maxLines = 3) {
 }
 
 function buildProjectOgSvg(p, logo) {
-  const eyebrow = [p.category, p.version ? `v${p.version}` : "", p.status]
-    .filter(Boolean)
-    .map((x) => String(x).toUpperCase())
-    .join("  ·  ");
+  const category = String(p.category || "").toUpperCase();
+  const version = p.version ? `v${p.version}` : "";
+  const status = String(p.status || "").toUpperCase();
   const title = esc(p.name || p.slug);
   const descLines = wrapTextLines(p.desc?.en || p.desc?.fa || "", 46, 3);
   const tags = Array.isArray(p.tags) ? p.tags.slice(0, 4) : [];
 
+  const syntaxColors = ["#7aa2f7", "#9ece6a", "#bb9af7", "#7dcfff"];
+  const statusColor =
+    status === "STABLE" || status === "ACTIVE"
+      ? "#9ece6a"
+      : status === "ALPHA"
+        ? "#f7768e"
+        : status === "BETA"
+          ? "#e0af68"
+          : "#7aa2f7";
+
+  const eyebrowParts = [
+    category ? `<tspan fill="#7aa2f7">${esc(category)}</tspan>` : "",
+    version ? `<tspan fill="#565f73">  ·  </tspan><tspan fill="#bb9af7">${esc(version)}</tspan>` : "",
+    status ? `<tspan fill="#565f73">  ·  </tspan><tspan fill="${statusColor}">${esc(status)}</tspan>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
+
   let tagX = 84;
   const tagPills = tags
-    .map((tag) => {
+    .map((tag, idx) => {
       const label = String(tag);
       const w = Math.max(72, label.length * 11.5 + 32);
-      const pill = `<g transform="translate(${tagX}, 406)"><rect width="${w}" height="36" rx="8" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/><text x="${w / 2}" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#b8c0cc">${esc(label)}</text></g>`;
+      const color = syntaxColors[idx % syntaxColors.length];
+      const pill = `<g transform="translate(${tagX}, 406)"><rect width="${w}" height="36" rx="7" fill="#14171f"/><text x="${w / 2}" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="${color}">${esc(label)}</text></g>`;
       tagX += w + 12;
       return pill;
     })
@@ -266,28 +284,16 @@ function buildProjectOgSvg(p, logo) {
     .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0c10"/>
-      <stop offset="100%" stop-color="#151822"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="82%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#5a6e9c" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="574" rx="20" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+  <rect width="1200" height="630" fill="#0c0d10"/>
 
-  <text x="84" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2.5" fill="#8a94a6">${esc(eyebrow)}</text>
-  <text x="84" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1" fill="#f3f5f8">${title}</text>
-  <text x="84" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="400" fill="#a6b0c0">${descTspans}</text>
+  <text x="84" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2.2">${eyebrowParts}</text>
+  <text x="84" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1" fill="#f1f3f6">${title}</text>
+  <text x="84" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="400" fill="#9aa4b5">${descTspans}</text>
 
   ${tagPills}
 
-  <line x1="84" y1="496" x2="1116" y2="496" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-  <text x="84" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#7d8798">@${esc(s.handle)}</text>
+  <line x1="84" y1="496" x2="1116" y2="496" stroke="#1b1e26" stroke-width="1"/>
+  <text x="84" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#7aa2f7">@<tspan fill="#8c96a8">${esc(s.handle)}</tspan></text>
 
   <svg x="1062" y="512" width="54" height="54" viewBox="${esc(logo.viewBox)}" fill="none">
     <g opacity="${logo.opacity}">${logo.inner}</g>

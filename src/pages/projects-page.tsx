@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import { motion } from "framer-motion";
 import { useNavigate, useParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { useApp } from "@/context/app-context";
@@ -81,16 +82,26 @@ export function ProjectsPage() {
 
           <Reveal delay={0.08}>
             <div className="filter-row" style={{ marginTop: "clamp(30px, 4vw, 48px)" }}>
-              {(["all", "code", "design", "content"] as const).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`filter-btn ${cat === key ? "active" : ""}`}
-                  onClick={() => setCat(key)}
-                >
-                  {t.projectsPage.cats[key]}
-                </button>
-              ))}
+              {(["all", "code", "design", "content"] as const).map((key) => {
+                const active = cat === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`filter-btn ${active ? "active" : ""}`}
+                    onClick={() => setCat(key)}
+                  >
+                    {t.projectsPage.cats[key]}
+                    {active && (
+                      <motion.span
+                        layoutId="filter-ind"
+                        className="filter-ind"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </Reveal>
 

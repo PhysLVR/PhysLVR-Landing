@@ -1063,8 +1063,7 @@ html[lang="fa"] .filter-btn {
   color: var(--text);
 }
 
-.filter-btn.active::after {
-  content: "";
+.filter-ind {
   position: absolute;
   inset-inline: 14px;
   bottom: -1px;

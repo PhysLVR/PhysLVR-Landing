@@ -1,6 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ExternalLink, GitBranch, Lock, Maximize2, Share2, Sparkles, Terminal, X } from "lucide-react";
+import {
+  Activity,
+  Check,
+  CheckCircle2,
+  Code2,
+  ExternalLink,
+  FileText,
+  FlaskConical,
+  GitBranch,
+  Lightbulb,
+  Lock,
+  Maximize2,
+  Palette,
+  Share2,
+  Sparkles,
+  Terminal,
+  X,
+} from "lucide-react";
 import { useApp } from "@/context/app-context";
 import { useScrollLock } from "@/lib/hooks";
 import { EASE_EXPO } from "@/components/motion-primitives";
@@ -118,7 +135,16 @@ export function ProjectDetailModal({
                 </div>
 
                 <div className="project-detail-badges">
-                  <span className="tag">{t.projectsPage.cats[project.category]}</span>
+                  <span className="tag">
+                    {project.category === "code" ? (
+                      <Code2 size={11} />
+                    ) : project.category === "design" ? (
+                      <Palette size={11} />
+                    ) : (
+                      <FileText size={11} />
+                    )}
+                    {t.projectsPage.cats[project.category]}
+                  </span>
                   {originLabel && (
                     <span className="tag">
                       {project.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
@@ -131,7 +157,20 @@ export function ProjectDetailModal({
                       {t.projectsPage[project.visibility === "public" ? "pub" : "priv"]}
                     </span>
                   )}
-                  {statusLabel && <span className="tag">{statusLabel}</span>}
+                  {statusLabel && (
+                    <span className="tag">
+                      {project.status === "alpha" ? (
+                        <FlaskConical size={11} />
+                      ) : project.status === "beta" || project.status === "wip" ? (
+                        <Activity size={11} />
+                      ) : project.status === "concept" ? (
+                        <Lightbulb size={11} />
+                      ) : (
+                        <CheckCircle2 size={11} />
+                      )}
+                      {statusLabel}
+                    </span>
+                  )}
                 </div>
               </div>
 
