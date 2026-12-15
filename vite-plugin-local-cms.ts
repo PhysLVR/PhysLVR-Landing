@@ -117,7 +117,22 @@ export function localCmsPlugin(): Plugin {
 
           if (url === "/__cms/upload") {
             const { name, dataUrl } = body as { name: string; dataUrl: string };
-            const fileName = saveDataUrl(dataUrl, uploadsDir, name || "image.png");
+            const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+            if (!m) return json(res, 400, { ok: false, error: "Invalid data URL" });
+            const mime = m[1];
+            const buf = Buffer.from(m[2], "base64");
+            fs.mkdirSync(uploadsDir, { recursive: true });
+            if (mime === "image/svg+xml" || mime === "image/gif") {
+              const fileName = saveDataUrl(dataUrl, uploadsDir, name || "image");
+              return json(res, 200, { ok: true, url: `/uploads/${fileName}` });
+            }
+            const sharp = (await import("sharp")).default;
+            const fileName = safeFileName(name || "image", ".webp");
+            await sharp(buf)
+              .rotate()
+              .resize({ width: 1800, height: 1800, fit: "inside", withoutEnlargement: true })
+              .webp({ quality: 84, effort: 4 })
+              .toFile(path.join(uploadsDir, fileName));
             return json(res, 200, { ok: true, url: `/uploads/${fileName}` });
           }
 

@@ -19,13 +19,6 @@
         "KaTeX",
         "Mermaid"
       ],
-      "screenshots": [
-        "/uploads/1797340119883-screenshot-2026-12-15-163712.png",
-        "/uploads/1797340119904-screenshot-2026-12-15-163643.png",
-        "/uploads/1797340119924-screenshot-2026-12-15-163638.png",
-        "/uploads/1797340119947-screenshot-2026-12-15-163613.png",
-        "/uploads/1797340119984-screenshot-2026-12-15-163552.png"
-      ],
       "desc": {
         "fa": "محیط یادگیری تعاملی شامل موتور درس‌سازی و پک‌های آموزشی.",
         "en": "An interactive learning environment: engine + course packs."
@@ -42,7 +35,7 @@
       "origin": "vibe",
       "visibility": "public",
       "status": "stable",
-      "version": "1.6.0",
+      "version": "2.0.0",
       "repoUrl": "https://github.com/PhysLVR/Promptam",
       "demoUrl": "https://physlvr.github.io/Promptam/",
       "tags": [
@@ -51,6 +44,13 @@
         "Vite",
         "localStorage",
         "offline-first"
+      ],
+      "screenshots": [
+        "/uploads/1797340119883-screenshot-2026-12-15-163712.webp",
+        "/uploads/1797340119904-screenshot-2026-12-15-163643.webp",
+        "/uploads/1797340119924-screenshot-2026-12-15-163638.webp",
+        "/uploads/1797340119947-screenshot-2026-12-15-163613.webp",
+        "/uploads/1797340119984-screenshot-2026-12-15-163552.webp"
       ],
       "desc": {
         "fa": "یک PWA سبک و آفلاین برای مرتب‌کردن و اجرای سریع پرامپت‌ها.",
