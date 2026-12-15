@@ -29,14 +29,17 @@ export function GalleryModal({
 }) {
   const { lang } = useApp();
   const [index, setIndex] = useState(initialIndex);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [zoomed, setZoomed] = useState(false);
   const backdropMouseDown = useRef(false);
+  const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
 
   useScrollLock(open && lockScroll);
 
   useEffect(() => {
     if (open) {
       setIndex(Math.min(Math.max(0, initialIndex), Math.max(0, items.length - 1)));
+      setDirection(1);
       setZoomed(false);
     }
   }, [open, initialIndex, items.length]);
@@ -49,10 +52,11 @@ export function GalleryModal({
         onClose();
       } else if (items.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         const isRtl = lang === "fa";
-        const goNext = isRtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
+        const goNextStep = isRtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
         setZoomed(false);
+        setDirection(goNextStep ? 1 : -1);
         setIndex((prev) =>
-          goNext ? (prev + 1) % items.length : (prev - 1 + items.length) % items.length
+          goNextStep ? (prev + 1) % items.length : (prev - 1 + items.length) % items.length
         );
       }
     };
@@ -62,16 +66,47 @@ export function GalleryModal({
 
   const current = items[index] || items[0];
   const hasMultiple = items.length > 1;
+  const visualDir = lang === "fa" ? -direction : direction;
 
   function goPrev() {
     setZoomed(false);
+    setDirection(-1);
     setIndex((prev) => (prev - 1 + items.length) % items.length);
   }
 
   function goNext() {
     setZoomed(false);
+    setDirection(1);
     setIndex((prev) => (prev + 1) % items.length);
   }
+
+  function selectIndex(idx: number) {
+    if (idx === index) return;
+    setZoomed(false);
+    setDirection(idx > index ? 1 : -1);
+    setIndex(idx);
+  }
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      opacity: 0,
+      x: dir * 36,
+      scale: 0.97,
+      filter: "blur(5px)",
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      filter: "blur(0px)",
+    },
+    exit: (dir: number) => ({
+      opacity: 0,
+      x: -dir * 36,
+      scale: 0.97,
+      filter: "blur(5px)",
+    }),
+  };
 
   return (
     <Portal>
@@ -101,12 +136,21 @@ export function GalleryModal({
                   </span>
                 )}
                 {(current.title || current.subtitle) && (
-                  <div className="gallery-modal-titles">
-                    {current.title && <span className="gallery-modal-title">{current.title}</span>}
-                    {current.subtitle && (
-                      <span className="gallery-modal-subtitle">{current.subtitle}</span>
-                    )}
-                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.src}
+                      className="gallery-modal-titles"
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: EASE_EXPO }}
+                    >
+                      {current.title && <span className="gallery-modal-title">{current.title}</span>}
+                      {current.subtitle && (
+                        <span className="gallery-modal-subtitle">{current.subtitle}</span>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
                 )}
               </div>
 
@@ -133,10 +177,10 @@ export function GalleryModal({
 
             <motion.div
               className={`gallery-modal-stage ${zoomed ? "is-zoomed" : ""}`}
-              initial={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+              initial={{ opacity: 0, scale: 0.95, filter: "blur(6px)" }}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.16 } }}
-              transition={{ duration: 0.3, ease: EASE_EXPO }}
+              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16 } }}
+              transition={{ duration: 0.32, ease: EASE_EXPO }}
               onClick={(e) => {
                 if (e.target === e.currentTarget) onClose();
               }}
@@ -155,19 +199,45 @@ export function GalleryModal({
                 </button>
               )}
 
-              <div
-                className={`gallery-modal-img-wrap ${zoomed ? "is-zoomed" : ""}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setZoomed((z) => !z);
-                }}
-              >
-                <img
+              <AnimatePresence mode="popLayout" custom={visualDir} initial={false}>
+                <motion.div
                   key={current.src}
-                  src={withBase(current.src)}
-                  alt={current.alt || current.title || "Gallery preview"}
-                />
-              </div>
+                  custom={visualDir}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.28, ease: EASE_EXPO }}
+                  className="gallery-modal-slide"
+                >
+                  <motion.div
+                    className={`gallery-modal-img-wrap ${zoomed ? "is-zoomed" : ""}`}
+                    animate={zoomed ? { scale: 1.65 } : { scale: 1, x: 0, y: 0 }}
+                    transition={{ duration: 0.36, ease: EASE_EXPO }}
+                    drag={zoomed}
+                    dragMomentum={false}
+                    dragElastic={0.12}
+                    onPointerDown={(e) => {
+                      pointerDownPos.current = { x: e.clientX, y: e.clientY };
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const start = pointerDownPos.current;
+                      pointerDownPos.current = null;
+                      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) {
+                        return;
+                      }
+                      setZoomed((z) => !z);
+                    }}
+                  >
+                    <img
+                      src={withBase(current.src)}
+                      alt={current.alt || current.title || "Gallery preview"}
+                      draggable={false}
+                    />
+                  </motion.div>
+                </motion.div>
+              </AnimatePresence>
 
               {hasMultiple && (
                 <button
@@ -191,10 +261,7 @@ export function GalleryModal({
                     key={`${item.src}-${idx}`}
                     type="button"
                     className={`gallery-modal-thumb ${idx === index ? "active" : ""}`}
-                    onClick={() => {
-                      setZoomed(false);
-                      setIndex(idx);
-                    }}
+                    onClick={() => selectIndex(idx)}
                   >
                     <img src={withBase(item.src)} alt={item.alt || item.title || `Thumb ${idx + 1}`} />
                   </button>

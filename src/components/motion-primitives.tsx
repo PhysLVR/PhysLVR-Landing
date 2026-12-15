@@ -475,17 +475,69 @@ function MiniPlate({
 }
 
 export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
+  const reduced = useReducedMotion();
+  const wavePathRef = useRef<SVGPathElement | null>(null);
+  const crestNodeRef = useRef<SVGRectElement | null>(null);
+
+  useAnimationFrame((time) => {
+    if (motif !== "signal" || reduced) return;
+    const t = time * 0.0022;
+    const pts: string[] = [];
+    const steps = 24;
+    const x0 = 54;
+    const x1 = 126;
+    const yBase = 80;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = x0 + (x1 - x0) * u;
+      // Standing wave envelope: zero at ends, smooth oscillation in middle
+      const env = Math.sin(u * Math.PI);
+      const y = yBase - Math.sin(u * Math.PI * 2 + t) * 14 * env;
+      pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+    if (wavePathRef.current) {
+      wavePathRef.current.setAttribute("d", pts.join(" "));
+    }
+    if (crestNodeRef.current) {
+      const u = 0.5;
+      const env = 1;
+      const cy = yBase - Math.sin(u * Math.PI * 2 + t) * 14 * env;
+      crestNodeRef.current.setAttribute("y", (cy - 3).toFixed(1));
+    }
+  });
+
   if (motif === "layers") {
     return (
       <svg viewBox="0 0 180 130" fill="none" aria-hidden="true" style={{ direction: "ltr" }}>
-        {[0, 1, 2, 3].map((k) => (
-          <g key={k} className={`iso-plate iso-lift-${k + 1}`} opacity={1 - k * 0.16}>
-            <MiniPlate ox={90} oy={88 - k * 17} fill={k === 0 ? "var(--blue-dim)" : "none"} stroke="var(--border-strong)" />
-          </g>
-        ))}
-        <rect x="87" y="34" width="6" height="6" fill="var(--blue-bright)" opacity="0.9" />
-        <line x1="90" y1="37" x2="150" y2="24" stroke="var(--border)" strokeDasharray="3 3" />
-        <rect x="148" y="21" width="5" height="5" fill="var(--text-faint)" />
+        {/* Central optical axis */}
+        <line
+          x1="90"
+          y1="96"
+          x2="90"
+          y2="28"
+          stroke="var(--border)"
+          strokeWidth="1"
+          strokeDasharray="2.5 3"
+          className="iso-axis"
+        />
+
+        {/* Layer 1: Base plane */}
+        <g className="iso-plate iso-layer-1">
+          <MiniPlate ox={90} oy={92} w={54} h={54} fill="var(--blue-dim)" stroke="var(--border-strong)" />
+        </g>
+
+        {/* Layer 2: Middle plane */}
+        <g className="iso-plate iso-layer-2" opacity="0.86">
+          <MiniPlate ox={90} oy={70} w={50} h={50} fill="none" stroke="var(--border-strong)" />
+        </g>
+
+        {/* Layer 3: Top plane + focal node + optical ray (all synced in one group) */}
+        <g className="iso-plate iso-layer-3">
+          <MiniPlate ox={90} oy={48} w={46} h={46} fill="none" stroke="var(--blue-bright)" opacity={0.85} />
+          <line x1="90" y1="48" x2="144" y2="30" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <rect x="87" y="45" width="6" height="6" fill="var(--blue-bright)" className="iso-pulse" />
+          <rect x="141.5" y="27.5" width="5" height="5" fill="var(--text-faint)" />
+        </g>
       </svg>
     );
   }
@@ -493,36 +545,57 @@ export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
   if (motif === "link") {
     return (
       <svg viewBox="0 0 180 130" fill="none" aria-hidden="true" style={{ direction: "ltr" }}>
-        <g className="iso-plate iso-lift-1">
-          <MiniPlate ox={52} oy={44} w={40} h={40} fill="var(--blue-dim)" stroke="var(--border-strong)" />
+        {/* Unified isometric circuit: nodes and wires lift together */}
+        <g className="iso-plate iso-circuit">
+          {/* Signal paths connecting nodes through central hub */}
+          <path
+            d="M 52 46 L 96 68 L 130 58"
+            stroke="var(--blue-bright)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            className="iso-flow"
+          />
+          <path
+            d="M 96 68 L 90 100"
+            stroke="var(--blue-bright)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            className="iso-flow iso-flow-delay"
+          />
+
+          {/* Node 1 (top-left) */}
+          <MiniPlate ox={52} oy={46} w={40} h={40} fill="var(--blue-dim)" stroke="var(--border-strong)" className="iso-node" />
+          {/* Node 2 (right) */}
+          <MiniPlate ox={130} oy={58} w={38} h={38} fill="none" stroke="var(--border-strong)" className="iso-node" />
+          {/* Node 3 (bottom) */}
+          <MiniPlate ox={90} oy={100} w={40} h={40} fill="none" stroke="var(--border-strong)" className="iso-node" />
+
+          {/* Central hub */}
+          <rect x="93" y="65" width="6" height="6" fill="var(--blue-bright)" className="iso-pulse" />
         </g>
-        <g className="iso-plate iso-lift-2">
-          <MiniPlate ox={126} oy={58} w={40} h={40} stroke="var(--border-strong)" />
-        </g>
-        <g className="iso-plate iso-lift-3">
-          <MiniPlate ox={92} oy={98} w={40} h={40} stroke="var(--border-strong)" />
-        </g>
-        <path d="M 70 52 L 108 62" stroke="var(--blue-bright)" strokeWidth="1.2" strokeDasharray="4 3" />
-        <path d="M 108 66 L 92 90" stroke="var(--blue-bright)" strokeWidth="1.2" strokeDasharray="4 3" />
-        <rect x="104" y="58" width="5" height="5" fill="var(--blue-bright)" />
       </svg>
     );
   }
 
   return (
     <svg viewBox="0 0 180 130" fill="none" aria-hidden="true" style={{ direction: "ltr" }}>
-      <g className="iso-plate iso-lift-1">
-        <MiniPlate ox={90} oy={82} w={88} h={88} stroke="var(--border-strong)" />
+      {/* Unified isometric drafting/wave plane */}
+      <g className="iso-plate iso-canvas">
+        <MiniPlate ox={90} oy={80} w={92} h={92} fill="var(--blue-dim)" opacity={0.45} stroke="var(--border-strong)" />
+        <MiniPlate ox={90} oy={80} w={92} h={92} fill="none" stroke="var(--border-strong)" />
+        {/* Baseline */}
+        <line x1="50" y1="80" x2="130" y2="80" stroke="var(--border)" strokeWidth="1" strokeDasharray="3 3" />
+        {/* Live standing wave */}
+        <path
+          ref={wavePathRef}
+          d="M 54 80 Q 72 64, 90 80 T 126 80"
+          stroke="var(--blue-bright)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        {/* Crest focal node riding the wave */}
+        <rect ref={crestNodeRef} x="87" y="77" width="6" height="6" fill="var(--blue-bright)" className="iso-pulse" />
       </g>
-      <path
-        d="M 58 84 Q 74 62, 90 82 T 122 82"
-        stroke="var(--blue-bright)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        className="iso-plate iso-lift-2"
-      />
-      <rect x="87" y="60" width="6" height="6" fill="var(--blue-bright)" className="iso-plate iso-lift-3" />
-      <line x1="52" y1="82" x2="128" y2="82" stroke="var(--border)" strokeDasharray="3 3" />
     </svg>
   );
 }

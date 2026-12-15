@@ -1,5 +1,14 @@
 [
   {
+    "id": "crow-and-cat-ink",
+    "src": "/art/crow-and-cat.webp",
+    "ratio": "auto",
+    "kind": "sketch",
+    "title": "کلاغ و گربه",
+    "medium": "خودکار آبی روی کاغذ",
+    "date": "2026-12-15"
+  },
+  {
     "id": "sample-stairs-sketch",
     "src": "/art/sample-stairs-sketch.webp",
     "ratio": "auto",
