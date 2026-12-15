@@ -77,8 +77,8 @@ export function ProjectDetailModal({
             transition={{ duration: 0.36, ease: EASE_EXPO }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="dev-modal-head" style={{ marginBottom: 18 }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div className="dev-modal-head">
+              <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0, flex: 1 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                   <h2 className="h2" style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.65rem)" }}>
                     {project.name}
@@ -113,70 +113,72 @@ export function ProjectDetailModal({
               </button>
             </div>
 
-            {shots.length > 0 && (
-              <div className="project-shots-wrap">
-                <div
-                  className="project-shot-stage"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setGalleryOpen(true)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setGalleryOpen(true);
-                    }
-                  }}
-                  aria-label={lang === "fa" ? "باز کردن در نمای گالری" : "Open in gallery view"}
-                >
-                  <img
-                    className="project-shot-ambient"
-                    src={withBase(shots[activeShot] || shots[0])}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <img
-                    className="project-shot-main"
-                    src={withBase(shots[activeShot] || shots[0])}
-                    alt={`${project.name} screenshot ${activeShot + 1}`}
-                    loading="lazy"
-                  />
-                  <span className="project-shot-expand">
-                    <Maximize2 size={13} />
-                    <span>{lang === "fa" ? "نمای گالری" : "Gallery"}</span>
-                  </span>
+            <div className={`project-detail-scroll ${shots.length > 0 ? "has-shots" : ""}`}>
+              {shots.length > 0 && (
+                <div className="project-shots-wrap">
+                  <div
+                    className="project-shot-stage"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setGalleryOpen(true)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setGalleryOpen(true);
+                      }
+                    }}
+                    aria-label={lang === "fa" ? "باز کردن در نمای گالری" : "Open in gallery view"}
+                  >
+                    <img
+                      className="project-shot-ambient"
+                      src={withBase(shots[activeShot] || shots[0])}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <img
+                      className="project-shot-main"
+                      src={withBase(shots[activeShot] || shots[0])}
+                      alt={`${project.name} screenshot ${activeShot + 1}`}
+                      loading="lazy"
+                    />
+                    <span className="project-shot-expand">
+                      <Maximize2 size={13} />
+                      <span>{lang === "fa" ? "نمای گالری" : "Gallery"}</span>
+                    </span>
+                  </div>
+                  {shots.length > 1 && (
+                    <div className="project-shot-thumbs">
+                      {shots.map((src, idx) => (
+                        <button
+                          key={`${src}-${idx}`}
+                          type="button"
+                          className={`project-shot-thumb ${idx === activeShot ? "active" : ""}`}
+                          onClick={() => setActiveShot(idx)}
+                        >
+                          <img src={withBase(src)} alt={`${project.name} thumbnail ${idx + 1}`} loading="lazy" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                {shots.length > 1 && (
-                  <div className="project-shot-thumbs">
-                    {shots.map((src, idx) => (
-                      <button
-                        key={`${src}-${idx}`}
-                        type="button"
-                        className={`project-shot-thumb ${idx === activeShot ? "active" : ""}`}
-                        onClick={() => setActiveShot(idx)}
-                      >
-                        <img src={withBase(src)} alt={`${project.name} thumbnail ${idx + 1}`} loading="lazy" />
-                      </button>
+              )}
+
+              <div className="project-detail-body">
+                <p className="project-detail-lead">{project.desc[lang]}</p>
+                {project.detail[lang] && (
+                  <p className="project-detail-text">{project.detail[lang]}</p>
+                )}
+
+                {project.tags.length > 0 && (
+                  <div className="tag-row" style={{ marginTop: 18 }}>
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="tag">
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 )}
               </div>
-            )}
-
-            <div className="project-detail-body">
-              <p className="project-detail-lead">{project.desc[lang]}</p>
-              {project.detail[lang] && (
-                <p className="project-detail-text">{project.detail[lang]}</p>
-              )}
-
-              {project.tags.length > 0 && (
-                <div className="tag-row" style={{ marginTop: 18 }}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
             </div>
 
             <div className="project-detail-foot">
