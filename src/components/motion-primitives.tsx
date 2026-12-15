@@ -227,11 +227,26 @@ function facePoints(a: [number, number], b: [number, number], depth: number): st
 
 export function HeroVisual() {
   const reduce = useReducedMotion();
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const inViewRef = useRef(true);
   const waveRefs = useRef<(SVGPolylineElement | null)[]>([]);
   const LINES = 6;
 
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { rootMargin: "80px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useAnimationFrame((t) => {
-    if (reduce) return;
+    if (reduce || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
     const time = t / 1000;
     for (let l = 0; l < LINES; l++) {
       const el = waveRefs.current[l];
@@ -265,7 +280,7 @@ export function HeroVisual() {
 
   return (
     <div className="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 420 400" fill="none" style={{ direction: "ltr" }}>
+      <svg ref={svgRef} viewBox="0 0 420 400" fill="none" style={{ direction: "ltr" }}>
         <defs>
           <linearGradient id="hv-face" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--scene-vis-top)" />
@@ -475,11 +490,27 @@ function MiniPlate({
 
 export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
   const reduced = useReducedMotion();
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const inViewRef = useRef(true);
   const wavePathRef = useRef<SVGPathElement | null>(null);
   const crestNodeRef = useRef<SVGRectElement | null>(null);
 
+  useEffect(() => {
+    if (motif !== "signal") return;
+    const el = svgRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { rootMargin: "60px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [motif]);
+
   useAnimationFrame((time) => {
-    if (motif !== "signal" || reduced) return;
+    if (motif !== "signal" || reduced || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
     const t = time * 0.0022;
     const pts: string[] = [];
     const steps = 24;
@@ -577,7 +608,7 @@ export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
   }
 
   return (
-    <svg viewBox="0 0 180 130" fill="none" aria-hidden="true" style={{ direction: "ltr" }}>
+    <svg ref={svgRef} viewBox="0 0 180 130" fill="none" aria-hidden="true" style={{ direction: "ltr" }}>
       {/* Unified isometric drafting/wave plane */}
       <g className="iso-plate iso-canvas">
         <MiniPlate ox={90} oy={80} w={92} h={92} fill="var(--blue-dim)" opacity={0.45} stroke="var(--border-strong)" />

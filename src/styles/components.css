@@ -326,7 +326,6 @@ html[lang="fa"] .nav-link {
   display: flex;
   flex-direction: column;
   overscroll-behavior: contain;
-  touch-action: none;
 }
 
 .menu-list {
@@ -334,6 +333,8 @@ html[lang="fa"] .nav-link {
   flex-direction: column;
   padding: 4vh clamp(20px, 6vw, 48px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .menu-item {

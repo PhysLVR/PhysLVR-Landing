@@ -59,8 +59,14 @@ export function Header() {
 
   useScrollLock(menuOpen);
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  useDismissOnScroll(closeMenu, menuOpen);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   const closeAllPopovers = useCallback(() => {
     setDdOpen(false);
@@ -388,10 +394,10 @@ export function Header() {
               {links.map((item, idx) => (
                 <motion.div
                   key={item.to}
-                  initial={{ opacity: 0, y: 26, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                  transition={{ duration: 0.5, delay: 0.05 + idx * 0.05, ease: EASE_EXPO }}
+                  transition={{ duration: 0.36, delay: 0.04 + idx * 0.04, ease: EASE_EXPO }}
                 >
                   <Link
                     to={item.to}
