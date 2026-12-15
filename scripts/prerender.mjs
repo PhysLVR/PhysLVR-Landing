@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import sharp from "sharp";
+import { resolveSiteLogoSvg } from "./art-processor.mjs";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -218,28 +219,98 @@ for (const p of posts) {
   );
 }
 
-// 2b. Individual project pages for rich share previews (with 1200x630 JPEG OG image for Telegram/social)
+function wrapTextLines(text, maxChars = 48, maxLines = 3) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let current = "";
+  for (const w of words) {
+    const next = current ? `${current} ${w}` : w;
+    if (next.length > maxChars && current) {
+      lines.push(current);
+      current = w;
+      if (lines.length === maxLines - 1) break;
+    } else {
+      current = next;
+    }
+  }
+  if (current && lines.length < maxLines) lines.push(current);
+  const consumed = lines.join(" ").split(/\s+/).length;
+  if (words.length > consumed && lines.length) {
+    lines[lines.length - 1] = `${lines[lines.length - 1].replace(/[.,;:!?-]*$/, "")}…`;
+  }
+  return lines;
+}
+
+function buildProjectOgSvg(p, logo) {
+  const eyebrow = [p.category, p.version ? `v${p.version}` : "", p.status]
+    .filter(Boolean)
+    .map((x) => String(x).toUpperCase())
+    .join("  ·  ");
+  const title = esc(p.name || p.slug);
+  const descLines = wrapTextLines(p.desc?.en || p.desc?.fa || "", 46, 3);
+  const tags = Array.isArray(p.tags) ? p.tags.slice(0, 4) : [];
+
+  let tagX = 84;
+  const tagPills = tags
+    .map((tag) => {
+      const label = String(tag);
+      const w = Math.max(72, label.length * 11.5 + 32);
+      const pill = `<g transform="translate(${tagX}, 406)"><rect width="${w}" height="36" rx="8" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/><text x="${w / 2}" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#b8c0cc">${esc(label)}</text></g>`;
+      tagX += w + 12;
+      return pill;
+    })
+    .join("\n    ");
+
+  const descTspans = descLines
+    .map((line, idx) => `<tspan x="84" dy="${idx === 0 ? 0 : 42}">${esc(line)}</tspan>`)
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0c10"/>
+      <stop offset="100%" stop-color="#151822"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#5a6e9c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="20" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+
+  <text x="84" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2.5" fill="#8a94a6">${esc(eyebrow)}</text>
+  <text x="84" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1" fill="#f3f5f8">${title}</text>
+  <text x="84" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="400" fill="#a6b0c0">${descTspans}</text>
+
+  ${tagPills}
+
+  <line x1="84" y1="496" x2="1116" y2="496" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <text x="84" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#7d8798">@${esc(s.handle)}</text>
+
+  <svg x="1062" y="512" width="54" height="54" viewBox="${esc(logo.viewBox)}" fill="none">
+    <g opacity="${logo.opacity}">${logo.inner}</g>
+  </svg>
+</svg>`;
+}
+
+// 2b. Individual project pages for rich share previews (with 1200x630 JPEG OG card)
 const ogDir = path.join(distDir, "og");
+fs.mkdirSync(ogDir, { recursive: true });
+const siteLogo = resolveSiteLogoSvg(root, "#eceef2", 0.92);
 const projectSlugs = [];
 for (const p of projectsData.projects || []) {
   if (!p.slug) continue;
   projectSlugs.push(p.slug);
   const routePath = `/projects/${p.slug}`;
-  const firstShot = Array.isArray(p.screenshots) && p.screenshots[0] ? p.screenshots[0] : null;
-  let ogImage;
-  if (firstShot) {
-    const relShot = firstShot.replace(/^\/+/, "");
-    const srcPath = path.join(distDir, relShot);
-    if (fs.existsSync(srcPath)) {
-      fs.mkdirSync(ogDir, { recursive: true });
-      const outFile = `${p.slug}.jpg`;
-      await sharp(srcPath)
-        .resize(1200, 630, { fit: "contain", background: { r: 12, g: 13, b: 16, alpha: 1 } })
-        .jpeg({ quality: 86, mozjpeg: true })
-        .toFile(path.join(ogDir, outFile));
-      ogImage = `${siteUrl}/og/${outFile}`;
-    }
-  }
+  const outFile = `${p.slug}.jpg`;
+  const ogSvg = buildProjectOgSvg(p, siteLogo);
+  await sharp(Buffer.from(ogSvg))
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toFile(path.join(ogDir, outFile));
+  const ogImage = `${siteUrl}/og/${outFile}`;
+
   const previewTitle = p.name;
   const previewDesc = p.desc?.fa || p.desc?.en || "";
   const jsonLd = {
@@ -255,7 +326,7 @@ for (const p of projectsData.projects || []) {
     routePath,
     buildPageHtml({
       routePath,
-      title: `${previewTitle} — ${s.nameEn} (@${s.handle})`,
+      title: previewTitle,
       desc: previewDesc,
       image: ogImage,
       jsonLd,
