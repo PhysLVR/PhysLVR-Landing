@@ -84,7 +84,25 @@ export function MaskLine({
   );
 }
 
-/* ── Periodic character/word blur + fade identity switcher ── */
+/* ── Detect mobile / touch devices for lightweight motion ── */
+function useIsMobileMotion(): boolean {
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return false;
+    return window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 768px), (pointer: coarse)");
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return isMobile;
+}
+
+/* ── Periodic character/word blur (desktop) or glitch (mobile) identity switcher ── */
 export function MorphingIdentity({
   primary,
   secondary,
@@ -95,12 +113,15 @@ export function MorphingIdentity({
   intervalMs?: number;
 }) {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobileMotion();
   const [showSecondary, setShowSecondary] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [hasSwapped, setHasSwapped] = useState(false);
 
   useEffect(() => {
     if (reduce || paused) return;
     const id = window.setInterval(() => {
+      setHasSwapped(true);
       setShowSecondary((prev) => !prev);
     }, intervalMs);
     return () => window.clearInterval(id);
@@ -113,12 +134,17 @@ export function MorphingIdentity({
     ? Array.from(current)
     : current.split(/(\s+)/).filter((tok) => tok.length > 0);
 
+  const handleToggle = () => {
+    setHasSwapped(true);
+    setShowSecondary((v) => !v);
+  };
+
   return (
     <span
       className="morph-id-wrap"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onClick={() => setShowSecondary((v) => !v)}
+      onClick={handleToggle}
     >
       <span className="morph-id-sizer" aria-hidden="true">
         {primary}
@@ -126,65 +152,78 @@ export function MorphingIdentity({
       <span className="morph-id-sizer is-handle" aria-hidden="true">
         {secondary}
       </span>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+      {isMobile ? (
+        <span
           key={current}
-          className={`morph-id-text ${showSecondary ? "is-handle" : ""}`}
+          data-text={current}
           dir={isLatin ? "ltr" : undefined}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                staggerChildren: isLatin ? 0.035 : 0.09,
-              },
-            },
-            exit: {
-              transition: {
-                staggerChildren: isLatin ? 0.02 : 0.05,
-                staggerDirection: -1,
-              },
-            },
-          }}
+          className={`morph-id-text morph-id-mobile ${
+            !reduce && hasSwapped ? "is-glitching" : ""
+          } ${showSecondary ? "is-handle" : ""}`}
         >
-          {tokens.map((tok, i) => (
-            <motion.span
-              key={`${current}-${i}`}
-              style={{
-                display: "inline-block",
-                whiteSpace: tok === " " || /^\s+$/.test(tok) ? "pre" : undefined,
-              }}
-              variants={
-                reduce
-                  ? {
-                      hidden: { opacity: 0 },
-                      visible: { opacity: 1, transition: { duration: 0.25 } },
-                      exit: { opacity: 0, transition: { duration: 0.15 } },
-                    }
-                  : {
-                      hidden: { opacity: 0, y: 9, filter: "blur(8px)" },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        filter: "blur(0px)",
-                        transition: { duration: 0.5, ease: EASE_EXPO },
-                      },
-                      exit: {
-                        opacity: 0,
-                        y: -7,
-                        filter: "blur(8px)",
-                        transition: { duration: 0.28, ease: EASE_SMOOTH },
-                      },
-                    }
-              }
-            >
-              {tok}
-            </motion.span>
-          ))}
-        </motion.span>
-      </AnimatePresence>
+          {current}
+        </span>
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={current}
+            className={`morph-id-text ${showSecondary ? "is-handle" : ""}`}
+            dir={isLatin ? "ltr" : undefined}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: isLatin ? 0.035 : 0.09,
+                },
+              },
+              exit: {
+                transition: {
+                  staggerChildren: isLatin ? 0.02 : 0.05,
+                  staggerDirection: -1,
+                },
+              },
+            }}
+          >
+            {tokens.map((tok, i) => (
+              <motion.span
+                key={`${current}-${i}`}
+                style={{
+                  display: "inline-block",
+                  whiteSpace: tok === " " || /^\s+$/.test(tok) ? "pre" : undefined,
+                }}
+                variants={
+                  reduce
+                    ? {
+                        hidden: { opacity: 0 },
+                        visible: { opacity: 1, transition: { duration: 0.25 } },
+                        exit: { opacity: 0, transition: { duration: 0.15 } },
+                      }
+                    : {
+                        hidden: { opacity: 0, y: 9, filter: "blur(8px)" },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          filter: "blur(0px)",
+                          transition: { duration: 0.5, ease: EASE_EXPO },
+                        },
+                        exit: {
+                          opacity: 0,
+                          y: -7,
+                          filter: "blur(8px)",
+                          transition: { duration: 0.28, ease: EASE_SMOOTH },
+                        },
+                      }
+                }
+              >
+                {tok}
+              </motion.span>
+            ))}
+          </motion.span>
+        </AnimatePresence>
+      )}
     </span>
   );
 }
