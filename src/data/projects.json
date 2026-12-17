@@ -76,6 +76,11 @@
         "localStorage",
         "offline-first"
       ],
+      "screenshots": [
+        "/uploads/1797505632576-screenshot-2026-12-15-163638.webp",
+        "/uploads/1797505632784-screenshot-2026-12-15-163613.webp",
+        "/uploads/1797505633025-screenshot-2026-12-15-163552.webp"
+      ],
       "desc": {
         "fa": "یک PWA سبک و آفلاین برای مرتب‌کردن و اجرای سریع پرامپت‌ها.",
         "en": "A lightweight, offline-first PWA for organizing and running prompts quickly."
