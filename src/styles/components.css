@@ -728,9 +728,27 @@ html[lang="fa"] .col-desc {
   animation: iso-node-pulse 2.6s ease-in-out infinite;
 }
 
+.hv-wave-mobile {
+  animation: hv-wave-drift 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes hv-wave-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .iso-flow,
-  .iso-pulse {
+  .iso-pulse,
+  .hv-wave-mobile {
     animation: none;
   }
 }

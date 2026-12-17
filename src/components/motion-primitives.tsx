@@ -266,12 +266,14 @@ function facePoints(a: [number, number], b: [number, number], depth: number): st
 
 export function HeroVisual() {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobileMotion();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const inViewRef = useRef(true);
   const waveRefs = useRef<(SVGPolylineElement | null)[]>([]);
   const LINES = 6;
 
   useEffect(() => {
+    if (isMobile) return;
     const el = svgRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
@@ -282,10 +284,10 @@ export function HeroVisual() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [isMobile]);
 
   useAnimationFrame((t) => {
-    if (reduce || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
+    if (isMobile || reduce || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
     const time = t / 1000;
     for (let l = 0; l < LINES; l++) {
       const el = waveRefs.current[l];
@@ -447,6 +449,8 @@ export function HeroVisual() {
               ref={(el) => {
                 waveRefs.current[l] = el;
               }}
+              className={isMobile && !reduce ? "hv-wave-mobile" : undefined}
+              style={isMobile && !reduce ? { animationDelay: `${l * -0.65}s` } : undefined}
               points={staticLine(1 + l)}
               fill="none"
               stroke={l === LINES - 1 ? "var(--scene-vis-wave)" : "var(--scene-vis-wave-dim)"}
@@ -529,13 +533,14 @@ function MiniPlate({
 
 export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
   const reduced = useReducedMotion();
+  const isMobile = useIsMobileMotion();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const inViewRef = useRef(true);
   const wavePathRef = useRef<SVGPathElement | null>(null);
   const crestNodeRef = useRef<SVGRectElement | null>(null);
 
   useEffect(() => {
-    if (motif !== "signal") return;
+    if (isMobile || motif !== "signal") return;
     const el = svgRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
@@ -546,10 +551,10 @@ export function IsoMini({ motif }: { motif: "layers" | "link" | "signal" }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [motif]);
+  }, [isMobile, motif]);
 
   useAnimationFrame((time) => {
-    if (motif !== "signal" || reduced || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
+    if (isMobile || motif !== "signal" || reduced || !inViewRef.current || document.hidden || document.body.classList.contains("scroll-locked")) return;
     const t = time * 0.0022;
     const pts: string[] = [];
     const steps = 24;
