@@ -7,6 +7,7 @@ const DEFAULT_ENDPOINT = "https://physlvr.goatcounter.com/count";
 interface VisitCounts {
   today: number | null;
   total: number | null;
+  loaded: boolean;
 }
 
 function getCounterBaseUrl(): string | null {
@@ -29,9 +30,11 @@ function parseGoatCount(raw: unknown): number | null {
 async function fetchCounter(url: string, signal: AbortSignal): Promise<number | null> {
   try {
     const res = await fetch(url, { signal, credentials: "omit" });
+    if (res.status === 404) return 0;
     if (!res.ok) return null;
     const data = (await res.json()) as { count?: unknown };
-    return parseGoatCount(data.count);
+    const parsed = parseGoatCount(data.count);
+    return parsed === null ? 0 : parsed;
   } catch {
     return null;
   }
@@ -39,11 +42,18 @@ async function fetchCounter(url: string, signal: AbortSignal): Promise<number | 
 
 export function VisitStats() {
   const { lang } = useApp();
-  const [counts, setCounts] = useState<VisitCounts>({ today: null, total: null });
+  const [counts, setCounts] = useState<VisitCounts>({
+    today: null,
+    total: null,
+    loaded: false,
+  });
 
   useEffect(() => {
     const baseUrl = getCounterBaseUrl();
-    if (!baseUrl) return;
+    if (!baseUrl) {
+      setCounts({ today: null, total: null, loaded: true });
+      return;
+    }
 
     const controller = new AbortController();
     const todayIso = new Date().toISOString().slice(0, 10);
@@ -53,7 +63,7 @@ export function VisitStats() {
       fetchCounter(`${baseUrl}/counter/TOTAL.json`, controller.signal),
     ]).then(([today, total]) => {
       if (controller.signal.aborted) return;
-      setCounts({ today, total });
+      setCounts({ today, total, loaded: true });
     });
 
     return () => {
@@ -61,20 +71,16 @@ export function VisitStats() {
     };
   }, []);
 
-  if (counts.today === null && counts.total === null) {
-    return null;
-  }
-
   const locale = lang === "fa" ? "fa-IR" : "en-US";
-  const fmt = (n: number) => n.toLocaleString(locale);
+  const fmt = (n: number | null) => (n === null ? "—" : n.toLocaleString(locale));
 
-  const parts: string[] = [];
-  if (counts.today !== null) {
-    parts.push(lang === "fa" ? `امروز: ${fmt(counts.today)}` : `Today: ${fmt(counts.today)}`);
-  }
-  if (counts.total !== null) {
-    parts.push(lang === "fa" ? `کل بازدید: ${fmt(counts.total)}` : `Total: ${fmt(counts.total)}`);
-  }
+  const todayText = counts.loaded ? fmt(counts.today) : "…";
+  const totalText = counts.loaded ? fmt(counts.total) : "…";
+
+  const label =
+    lang === "fa"
+      ? `امروز: ${todayText} · کل بازدید: ${totalText}`
+      : `Today: ${todayText} · Total: ${totalText}`;
 
   return (
     <span
@@ -90,7 +96,7 @@ export function VisitStats() {
       title={lang === "fa" ? "آمار بازدید سایت" : "Site visit statistics"}
     >
       <Eye size={14} strokeWidth={1.8} aria-hidden="true" />
-      <span>{parts.join(" · ")}</span>
+      <span>{label}</span>
     </span>
   );
 }
