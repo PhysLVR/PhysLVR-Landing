@@ -90,6 +90,37 @@ select {
 img {
   max-width: 100%;
   display: block;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Disable text selection globally on UI elements; allow it only on readable/copyable content */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+pre,
+code,
+.prose,
+.prose *,
+article .h1,
+.tl-note,
+.project-detail-modal p,
+a[href^="mailto:"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Keep images inside articles unselectable and undraggable */
+.prose img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Focus ring: sharp rectangle outline, consistent with the shape language */
