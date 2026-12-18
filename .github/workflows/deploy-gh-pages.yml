@@ -31,6 +31,9 @@ jobs:
         run: npm ci
 
       - name: Build for GitHub Pages
+        env:
+          VITE_GOATCOUNTER_ENDPOINT: ${{ vars.VITE_GOATCOUNTER_ENDPOINT || 'https://physlvr.goatcounter.com/count' }}
+          VITE_GOATCOUNTER_SCRIPT: ${{ vars.VITE_GOATCOUNTER_SCRIPT || 'https://gc.zgo.at/count.js' }}
         run: |
           REPO_NAME="${{ github.event.repository.name }}"
           OWNER="${{ github.repository_owner }}"

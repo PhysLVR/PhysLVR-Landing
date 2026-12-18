@@ -1,6 +1,33 @@
 {
   "projects": [
     {
+      "slug": "odine-web-music-player",
+      "name": "ODINE",
+      "category": "code",
+      "origin": "vibe",
+      "visibility": "private",
+      "status": "alpha",
+      "version": "1.0.0",
+      "tags": [
+        "Vanilla JS",
+        "PWA"
+      ],
+      "screenshots": [
+        "/uploads/1797607963509-screenshot-2026-12-18-174146.webp",
+        "/uploads/1797607963722-screenshot-2026-12-18-174142.webp",
+        "/uploads/1797607963934-screenshot-2026-12-18-174133.webp",
+        "/uploads/1797607964179-screenshot-2026-12-18-174122.webp"
+      ],
+      "desc": {
+        "fa": "پخش‌کننده موسیقی لوکال و آفلاین تحت وب با قابلیت مدیریت کتابخانه، نمایش لیریکس همگام‌سازی‌شده و استودیوی ویرایش تگ و کاور MP3",
+        "en": "A local-first web music player with library management, synced lyrics playback, and an integrated LRC & MP3 tag/artwork studio."
+      },
+      "detail": {
+        "fa": "پخش‌کننده موسیقی لوکال تحت وب برای مدیریت کتابخانه‌های حجیم و پخش آفلاین. این برنامه مدیریت آهنگ‌ها، آلبوم‌ها و پلی‌لیست‌ها را همراه با فیلترهای هوشمند، صفحه پخش اختصاصی با لیریکس همگام و استودیوی ویرایش تگ ارائه می‌دهد. در این استودیو امکان دریافت لیریکس از LRCLIB، همگام‌سازی با کلید Space، ویرایش متادیتا و کاور و ذخیره مستقیم آن‌ها داخل فایل MP3 فراهم است. رابط کاربری دارک و مینیمال با پشتیبانی کامل از حالت آفلاین.",
+        "en": "ODINE is a local-first web music player designed for managing large offline audio libraries. It features smart library filtering, a dynamic Now Playing view with synced lyrics, and a built-in Lyrics & Tag Studio. The studio supports fetching LRC via LRCLIB, tap-syncing with Spacebar, editing metadata and cover art, and embedding them directly into MP3 files. The app runs fully offline within a clean, minimal dark interface."
+      }
+    },
+    {
       "slug": "t-a-a",
       "name": "Telegram Archive Analysis",
       "category": "code",

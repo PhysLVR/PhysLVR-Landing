@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from "framer-motion";
 import { AppProvider, useApp } from "@/context/app-context";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { HomePage } from "@/pages/home-page";
 import { ProjectsPage } from "@/pages/projects-page";
 import { AboutPage } from "@/pages/about-page";
@@ -53,6 +54,7 @@ function AppShell() {
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
+        <AnalyticsTracker />
         <div className="page-bg" aria-hidden="true" />
         <Header />
         <AnimatedRoutes />

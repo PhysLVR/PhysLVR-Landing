@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useApp } from "@/context/app-context";
 import { BrandMark } from "@/components/brand-mark";
+import { VisitStats } from "@/components/visit-stats";
 
 export function Footer() {
   const { lang, t, content } = useApp();
@@ -72,6 +73,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>{t.footer.rights.replace("{y}", String(year))}</span>
+          <VisitStats />
           <span>{lang === "fa" ? "فیزیک · کد · تصویر" : "Physics · Code · Visuals"}</span>
         </div>
       </div>
