@@ -5,18 +5,22 @@
       "name": "ODINE",
       "category": "code",
       "origin": "vibe",
-      "visibility": "private",
-      "status": "alpha",
-      "version": "1.0.0",
+      "visibility": "public",
+      "status": "beta",
+      "version": "1.8.2",
+      "repoUrl": "https://github.com/PhysLVR/ODINE-MP",
+      "demoUrl": "https://physlvr.github.io/ODINE-MP/",
       "tags": [
         "Vanilla JS",
         "PWA"
       ],
       "screenshots": [
-        "/uploads/1797607963509-screenshot-2026-12-18-174146.webp",
-        "/uploads/1797607963722-screenshot-2026-12-18-174142.webp",
-        "/uploads/1797607963934-screenshot-2026-12-18-174133.webp",
-        "/uploads/1797607964179-screenshot-2026-12-18-174122.webp"
+        "/uploads/1797696312212-screenshot-2026-12-19-193311.webp",
+        "/uploads/1797696469301-screenshot-2026-12-19-193404.webp",
+        "/uploads/1797696485788-screenshot-2026-12-19-193351.webp",
+        "/uploads/1797696492771-screenshot-2026-12-19-193428.webp",
+        "/uploads/1797696499899-screenshot-2026-12-19-193421.webp",
+        "/uploads/1797696504382-screenshot-2026-12-19-193708.webp"
       ],
       "desc": {
         "fa": "پخش‌کننده موسیقی لوکال و آفلاین تحت وب با قابلیت مدیریت کتابخانه، نمایش لیریکس همگام‌سازی‌شده و استودیوی ویرایش تگ و کاور MP3",
