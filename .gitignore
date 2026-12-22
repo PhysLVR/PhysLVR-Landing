@@ -40,3 +40,4 @@ desktop.ini
 *.rar
 *.7z
 *.tar.gz
+scripts/Exporter.py
