@@ -56,7 +56,7 @@
       "ctaAbout": "About me",
       "facts": [
         "Physics major",
-        "Vibe-coded tools",
+        "Agentic Build tools",
         "FA / EN"
       ]
     },
@@ -71,7 +71,7 @@
         },
         {
           "i": "02",
-          "t": "Web Tools (Vibe-coding)",
+          "t": "Web Tools (Agentic Build)",
           "d": "Directing AI to build lightweight, offline-friendly web apps I actually rely on—from prompt managers to lesson engines."
         },
         {
@@ -117,7 +117,7 @@
         "design": "Design",
         "content": "Content"
       },
-      "vibe": "Vibe-coded",
+      "vibe": "Agentic Build",
       "hand": "Hand-coded",
       "pub": "Public",
       "priv": "Private",
@@ -136,7 +136,7 @@
       "bioTitle": "Background & Approach",
       "bioParagraphs": [
         "My main field is physics—both studying it and teaching it. Most of the tools I end up building start from a concrete friction point in the classroom or while organizing study material: wanting a cleaner diagram, an interactive wave simulation, or a faster way to review concepts.",
-        "On the software side, I work primarily through vibe-coding: defining the architecture, visual rhythm, and edge cases myself, then iterating rapidly with AI to ship fast, offline-first web apps without unnecessary bloat.",
+        "On the software side, I work primarily through Agentic Build: defining the architecture, visual rhythm, and edge cases myself, then directing AI agents to ship fast, offline-first web apps without unnecessary bloat.",
         "I care deeply about calm, tactile interfaces—neutral tones, disciplined spacing, and motion that feels natural rather than flashy. Keeping complexity out of the way lets the actual work breathe.",
         "Outside of physics and code, I spend time on graphic/UI experiments, everyday photography, and pencil or ink sketching on paper. I don't claim mastery in any single discipline; this site is simply a living workshop where those experiments meet."
       ],
@@ -292,7 +292,7 @@
       "ctaAbout": "درباره من",
       "facts": [
         "رشتهٔ فیزیک",
-        "وایب‌کدینگ",
+        "Agentic Build",
         "دو زبانه FA / EN"
       ]
     },
@@ -307,7 +307,7 @@
         },
         {
           "i": "۰۲",
-          "t": "ساخت ابزار (وایب‌کدینگ)",
+          "t": "ساخت ابزار (Agentic Build)",
           "d": "کار با هوش مصنوعی برای ساخت وب‌اپ‌های سبک و آفلاین؛ از مدیریت پرامپت تا موتور درس‌سازی تعاملی."
         },
         {
@@ -353,7 +353,7 @@
         "design": "طراحی",
         "content": "محتوا"
       },
-      "vibe": "وایب‌کد",
+      "vibe": "Agentic Build",
       "hand": "کد دستی",
       "pub": "عمومی",
       "priv": "خصوصی",
@@ -372,7 +372,7 @@
       "bioTitle": "پیشینه و نگاه من",
       "bioParagraphs": [
         "رشتهٔ اصلی‌ام فیزیک است؛ هم می‌خوانم و هم تدریس می‌کنم. بیشتر ابزارهایی که می‌سازم از یک نیاز واقعی سر کلاس یا هنگام مطالعه شروع می‌شوند — وقتی دنبال یک نمودار روشن‌تر، شبیه‌سازی موجی تعاملی، یا روش سریع‌تر برای مرور مفاهیم هستم.",
-        "در برنامه‌نویسی بیشتر با وایب‌کدینگ پیش می‌روم: ساختار، منطق رابط کاربری و جزئیات را خودم طراحی می‌کنم و بعد با کمک هوش مصنوعی، وب‌اپ‌های سریع، سبک و آفلاین را بدون شلوغی اضافه می‌سازم.",
+        "در برنامه‌نویسی بیشتر با رویکرد Agentic Build پیش می‌روم: ساختار، منطق رابط کاربری و جزئیات را خودم طراحی می‌کنم و بعد با هدایت عامل‌های هوش مصنوعی، وب‌اپ‌های سریع، سبک و آفلاین را بدون شلوغی اضافه می‌سازم.",
         "به رابط‌های آرام و سنگین علاقه دارم؛ رنگ‌های خنثی، فاصله‌گذاری دقیق و انیمیشن‌هایی که نرم و طبیعی باشند، نه نمایشی. وقتی محیط آرام باشد، خودِ محتوا و کار بهتر دیده می‌شود.",
         "خارج از فیزیک و کد، سراغ طراحی رابط و گرافیک، عکاسی روزمره و طراحی دستی با مداد و خودکار می‌روم. ادعای استادی در هیچ‌کدام ندارم؛ این سایت فقط کارگاهی است که تمام این تجربه‌ها در آن جمع می‌شوند."
       ],

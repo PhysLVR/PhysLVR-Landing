@@ -3,7 +3,7 @@ export type Theme = "dark" | "light";
 export type MotionPref = "auto" | "reduced";
 
 export type Category = "code" | "design" | "content";
-export type Origin = "vibe" | "hand";
+export type Origin = "vibe" | "hybrid" | "hand";
 export type Visibility = "public" | "private";
 export type Status = "alpha" | "beta" | "stable" | "wip" | "final" | "concept" | "published";
 
@@ -17,6 +17,10 @@ export interface Project {
   demoUrl?: string;
   version?: string;
   status?: Status;
+  year?: string;
+  featured?: boolean;
+  role?: { en: string; fa: string };
+  highlights?: { en: string[]; fa: string[] };
   tags: string[];
   screenshots?: string[];
   desc: { en: string; fa: string };

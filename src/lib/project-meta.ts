@@ -5,17 +5,20 @@ export const ORIGIN_OPTIONS_BY_CATEGORY: Record<
   Array<{ value: "" | Origin; fa: string; en: string }>
 > = {
   code: [
-    { value: "vibe", fa: "وایب‌کد", en: "Vibe-coded" },
+    { value: "vibe", fa: "Agentic Build", en: "Agentic Build" },
+    { value: "hybrid", fa: "ترکیبی (AI-Assisted)", en: "AI-Assisted" },
     { value: "hand", fa: "کد دستی", en: "Hand-coded" },
   ],
   design: [
     { value: "", fa: "بدون برچسب", en: "None" },
     { value: "hand", fa: "طراحی دستی", en: "Hand-crafted" },
+    { value: "hybrid", fa: "ترکیبی", en: "Hybrid" },
     { value: "vibe", fa: "طراحی با AI", en: "AI-assisted" },
   ],
   content: [
     { value: "", fa: "بدون برچسب", en: "None" },
     { value: "hand", fa: "تألیف دستی", en: "Original" },
+    { value: "hybrid", fa: "ترکیبی", en: "Hybrid" },
     { value: "vibe", fa: "تولید با AI", en: "AI-assisted" },
   ],
 };
@@ -90,6 +93,7 @@ export function getOriginLabel(category: Category, origin: Origin | undefined, l
   if (!origin) return null;
   const opt = ORIGIN_OPTIONS_BY_CATEGORY[category].find((o) => o.value === origin);
   if (opt) return opt[lang];
+  if (origin === "hybrid") return lang === "fa" ? "ترکیبی" : "AI-Assisted";
   return origin === "vibe"
     ? lang === "fa"
       ? "با AI"

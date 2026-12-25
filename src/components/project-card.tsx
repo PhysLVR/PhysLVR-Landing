@@ -1,4 +1,4 @@
-import { ExternalLink, GitBranch, Lock, Pencil, Sparkles, Terminal, Trash2 } from "lucide-react";
+import { ExternalLink, GitBranch, Layers, Lock, Pencil, Sparkles, Terminal, Trash2 } from "lucide-react";
 import { useApp } from "@/context/app-context";
 import {
   getOriginLabel,
@@ -40,8 +40,8 @@ export function ProjectCard({
 
         <div className="project-badges">
           {originLabel && (
-            <span className={`badge ${p.origin === "vibe" ? "badge-accent" : ""}`}>
-              {p.origin === "vibe" ? <Sparkles size={11} /> : <Terminal size={11} />}
+            <span className={`badge ${p.origin === "vibe" || p.origin === "hybrid" ? "badge-accent" : ""}`}>
+              {p.origin === "vibe" ? <Sparkles size={11} /> : p.origin === "hybrid" ? <Layers size={11} /> : <Terminal size={11} />}
               {originLabel}
             </span>
           )}
