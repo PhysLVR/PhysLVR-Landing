@@ -1,8 +1,40 @@
 {
   "projects": [
     {
+      "slug": "chalkboard-studio",
+      "name": "Chalkboard Studio | تخته‌گچ",
+      "category": "code",
+      "origin": "vibe",
+      "visibility": "public",
+      "status": "stable",
+      "version": "2.0.0",
+      "repoUrl": "https://github.com/PhysLVR/Chalkboard",
+      "demoUrl": "https://physlvr.github.io/Chalkboard/",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "PWA",
+        "Vanilla JS"
+      ],
+      "screenshots": [
+        "/uploads/1798206785385-screenshot-15.webp",
+        "/uploads/1798206785644-screenshot-2026-12-22-135347.webp",
+        "/uploads/1798206785879-screenshot-2026-12-22-135328.webp"
+      ],
+      "desc": {
+        "fa": "تخته‌گچی و وایت‌برد آنلاین و آفلاین با قابلیت شخصی‌سازی کامل، تشخیص هوشمند اشکال و خروجی PNG",
+        "en": "Fully offline and customizable online chalkboard & whiteboard with smart shape recognition and PNG export"
+      },
+      "detail": {
+        "fa": "اپلیکیشن آفلاین و سبک برای طراحی، یادداشت‌برداری و تدریس با پشتیبانی از فارسی و انگلیسی. دارای تم‌های متنوع تخته‌گچی و وایت‌برد، ذخیره‌سازی خودکار، تشخیص هوشمند اشکال و نمادهای ریاضی، خروجی PNG با قالب‌های مختلف، صدای واقعی گچ و ماژیک، منوی دایره‌ای سریع و تاریخچه Undo/Redo است و بدون نیاز به سرور یا بیلد اجرا می‌شود.",
+        "en": "A lightweight, fully offline web app for drawing, note-taking, and teaching with RTL/LTR support. Features multiple chalkboard/whiteboard themes, auto-save, smart shape & math symbol recognition, PNG export with templates, realistic chalk/marker sounds, a radial menu, and undo/redo history. Runs directly in the browser with no build step."
+      }
+    },
+    {
       "slug": "odine-web-music-player",
-      "name": "ODINE",
+      "name": "ODINE | اُداین",
       "category": "code",
       "origin": "vibe",
       "visibility": "public",
@@ -64,7 +96,7 @@
     },
     {
       "slug": "lector-engine",
-      "name": "Lector Engine",
+      "name": "Lector Engine | پلتفرم آموزشی لکتور",
       "category": "code",
       "origin": "vibe",
       "visibility": "private",
@@ -92,7 +124,7 @@
     },
     {
       "slug": "promptam",
-      "name": "Promptam",
+      "name": "Promptam | پرامپتـام",
       "category": "code",
       "origin": "vibe",
       "visibility": "public",
